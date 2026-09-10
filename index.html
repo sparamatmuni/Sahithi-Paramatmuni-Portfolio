@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahithi Paramatmuni | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF9FC;
+    --paper-2:#F2ECFA;
+    --ink:#2E2A3B;
+    --ink-soft:#3F3A51;
+    --text-2:#6E6580;
+    --rule:#E4DAF1;
+    --white:#FFFFFF;
+
+    --lilac:#7A5AAE;
+    --lilac-soft:#E3D6F5;
+    --blue:#2E7DAF;
+    --blue-soft:#CDE8F7;
+    --yellow:#9C7C1E;
+    --yellow-soft:#F7E9A8;
+
+    --accent:var(--lilac);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  p{margin:0;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+  section{padding:96px 0;}
+  @media (max-width:600px){ section{padding:64px 0;} }
+  #about{background:var(--paper-2);}
+  #achievements{background:var(--yellow-soft);}
+  #writing{background:var(--lilac-soft);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,249,252,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:18px; padding-bottom:18px;
+  }
+  .nav-name{font-family:'Fraunces',serif; font-weight:600; font-size:19px;}
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0; font-size:15px;}
+  .nav-links a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-toggle{display:none;}
+  @media (max-width:640px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:88px; padding-bottom:80px;}
+  .hero-eyebrow{
+    font-size:15px; color:var(--text-2); margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(34px, 5.2vw, 54px);
+    line-height:1.16;
+    max-width:15ch;
+    opacity:0;
+    animation:rise .8s ease-out .1s forwards;
+  }
+  .hero .sub{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--text-2);
+    max-width:56ch;
+    opacity:0;
+    animation:rise .8s ease-out .3s forwards;
+  }
+  @keyframes rise{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero h1, .hero .sub{animation:none; opacity:1;}
+  }
+
+  .facts-strip{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .fact{
+    padding:22px 18px 22px 0;
+    border-right:1px solid var(--rule);
+  }
+  .fact:last-child{border-right:none;}
+  .fact-num{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--lilac);
+    display:block;
+    font-variant-numeric:tabular-nums;
+  }
+  .fact:nth-child(1) .fact-num{color:var(--lilac);}
+  .fact:nth-child(2) .fact-num{color:var(--blue);}
+  .fact:nth-child(3) .fact-num{color:var(--yellow);}
+  .fact:nth-child(4) .fact-num{color:var(--lilac);}
+  .fact-label{font-size:13.5px; color:var(--text-2); margin-top:4px; display:block;}
+  @media (max-width:640px){
+    .facts-strip{grid-template-columns:repeat(2,1fr);}
+    .fact:nth-child(2){border-right:none;}
+  }
+
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:36px;}
+  .btn{
+    display:inline-block;
+    padding:13px 22px;
+    border-radius:999px;
+    font-size:15px;
+    font-weight:500;
+    text-decoration:none;
+    border:1px solid var(--ink);
+    transition:background .15s, color .15s, transform .1s;
+  }
+  .btn-primary{background:var(--ink); color:var(--white);}
+  .btn-primary:hover{background:var(--accent); border-color:var(--accent);}
+  .btn-ghost{background:transparent; color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--white);}
+  .btn:active{transform:scale(0.98);}
+
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:52px;
+    align-items:center;
+  }
+  @media (max-width:800px){
+    .hero-inner{grid-template-columns:1fr; gap:36px;}
+  }
+  .hero-photo{
+    width:100%;
+    aspect-ratio:3/4;
+    object-fit:cover;
+    border-radius:28px;
+    display:block;
+    opacity:0;
+    animation:rise .8s ease-out .45s forwards;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-photo{animation:none; opacity:1;}
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:36px;
+    margin-top:40px;
+  }
+  .about-block{
+    background:var(--white);
+    border-radius:20px;
+    padding:28px 26px 30px;
+    border-top:5px solid var(--lilac);
+  }
+  .about-grid .about-block:nth-child(1){border-top-color:var(--blue);}
+  .about-grid .about-block:nth-child(2){border-top-color:var(--yellow);}
+  .about-grid .about-block:nth-child(3){border-top-color:var(--lilac);}
+  .about-block h3{font-size:15px; color:var(--accent); font-weight:600; margin-bottom:12px;}
+  .about-block p{color:var(--ink-soft); font-size:16px;}
+  .about-photo{
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    border-radius:14px;
+    display:block;
+    margin-bottom:18px;
+  }
+  @media (max-width:700px){
+    .about-grid{grid-template-columns:1fr; gap:28px;}
+  }
+
+  .section-head{margin-bottom:8px;}
+  .section-head h2{font-size:30px;}
+  .section-kicker{color:var(--text-2); font-size:16px; margin-top:12px; max-width:58ch;}
+
+  /* ---------- work ---------- */
+  .work-list{margin-top:44px; display:flex; flex-direction:column; gap:14px;}
+  details.work-item{
+    border-bottom:1px solid var(--rule);
+    padding:22px 0;
+  }
+  details.work-item summary{
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:20px;
+  }
+  details.work-item summary::-webkit-details-marker{display:none;}
+  .work-cat{
+    font-size:13.5px;
+    color:var(--lilac);
+    font-weight:500;
+  }
+  .work-item:nth-of-type(3n+1) .work-cat{color:var(--lilac);}
+  .work-item:nth-of-type(3n+2) .work-cat{color:var(--blue);}
+  .work-item:nth-of-type(3n) .work-cat{color:var(--yellow);}
+  .work-title-row{display:flex; flex-direction:column; gap:6px;}
+  .work-title{font-family:'Fraunces',serif; font-size:22px; font-weight:600;}
+  .work-one-line{color:var(--text-2); font-size:15.5px; margin-top:2px;}
+  .work-plus{
+    font-family:'Fraunces',serif;
+    font-size:24px;
+    color:var(--text-2);
+    flex-shrink:0;
+    transition:transform .2s;
+    width:28px; text-align:center;
+  }
+  details[open] .work-plus{transform:rotate(45deg);}
+  .work-body{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px 32px;
+  }
+  @media (max-width:640px){ .work-body{grid-template-columns:1fr;} }
+  .work-field h4{font-size:13px; text-transform:none; color:var(--text-2); font-weight:600; margin-bottom:6px;}
+  .work-field p{font-size:15.5px; color:var(--ink-soft);}
+  .work-artefact{margin-top:8px;}
+  .work-artefact a{font-size:14.5px; color:var(--accent); text-decoration:underline;}
+
+  /* ---------- experience (dark strip) ---------- */
+  .exp-strip{
+    background:var(--ink);
+    color:var(--white);
+    padding:64px 0;
+    margin-top:8px;
+  }
+  .exp-numbers{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:24px;
+  }
+  @media (max-width:800px){ .exp-numbers{grid-template-columns:repeat(2,1fr);} }
+  .exp-num{font-family:'Fraunces',serif; font-size:28px; color:var(--lilac-soft); font-variant-numeric:tabular-nums;}
+  .exp-numbers > div:nth-child(1) .exp-num{color:var(--lilac-soft);}
+  .exp-numbers > div:nth-child(2) .exp-num{color:var(--blue-soft);}
+  .exp-numbers > div:nth-child(3) .exp-num{color:var(--yellow-soft);}
+  .exp-numbers > div:nth-child(4) .exp-num{color:var(--lilac-soft);}
+  .exp-numbers > div:nth-child(5) .exp-num{color:var(--blue-soft);}
+  .exp-num-label{font-size:13.5px; color:#B5ADC7; margin-top:6px;}
+
+  .roles{margin-top:44px; display:flex; flex-direction:column; gap:34px;}
+  .role-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:24px;
+  }
+  @media (max-width:640px){ .role-row{grid-template-columns:1fr; gap:6px;} }
+  .role-meta{color:var(--text-2); font-size:14.5px;}
+  .role-title{font-family:'Fraunces',serif; font-size:19px; font-weight:600; margin-bottom:4px;}
+  .role-org{color:var(--ink-soft); font-size:15.5px; margin-bottom:10px;}
+  .role-bullets{margin:0; padding-left:18px; color:var(--ink-soft); font-size:15.5px;}
+  .role-bullets li{margin-bottom:6px;}
+
+  .skills-line{
+    margin-top:40px;
+    padding-top:24px;
+    border-top:1px solid var(--rule);
+    font-size:14.5px;
+    color:var(--text-2);
+    line-height:1.9;
+  }
+  .skills-line b{color:var(--ink-soft); font-weight:600;}
+
+  /* ---------- education ---------- */
+  .edu-list{margin-top:40px; display:flex; flex-direction:column; gap:26px;}
+  .edu-row{display:grid; grid-template-columns:200px 1fr; gap:24px;}
+  @media (max-width:640px){ .edu-row{grid-template-columns:1fr; gap:4px;} }
+  .edu-meta{color:var(--text-2); font-size:14.5px;}
+  .edu-inst{font-family:'Fraunces',serif; font-size:18px; font-weight:600;}
+  .edu-detail{color:var(--ink-soft); font-size:15.5px; margin-top:3px;}
+
+  /* ---------- achievements ---------- */
+  .ach-list{margin-top:36px; display:flex; flex-direction:column;}
+  .ach-item{
+    padding:18px 0;
+    border-top:1px solid var(--rule);
+    font-size:16px;
+    color:var(--ink-soft);
+  }
+  .ach-list .ach-item:last-child{border-bottom:1px solid var(--rule);}
+
+  /* ---------- writing ---------- */
+  .writing-piece{
+    margin-top:40px;
+    background:var(--white);
+    border:1px solid var(--rule);
+    border-top:5px solid var(--yellow-soft);
+    border-radius:18px;
+    padding:44px;
+  }
+  @media (max-width:640px){ .writing-piece{padding:26px;} }
+  .writing-piece h3{font-size:24px; margin-bottom:6px;}
+  .writing-meta{color:var(--text-2); font-size:14px; margin-bottom:24px;}
+  .writing-piece p{color:var(--ink-soft); font-size:16.5px; margin-bottom:18px;}
+  .writing-note{
+    margin-top:24px;
+    font-size:13.5px;
+    color:var(--text-2);
+    border-top:1px dashed var(--rule);
+    padding-top:16px;
+  }
+
+  /* ---------- contact ---------- */
+  .contact-box{
+    margin-top:40px;
+    background:var(--ink);
+    color:var(--white);
+    border-radius:22px;
+    padding:56px 48px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:28px;
+  }
+  @media (max-width:640px){ .contact-box{padding:36px 28px; flex-direction:column; align-items:flex-start;} }
+  .contact-box h2{color:var(--white); font-size:28px; max-width:20ch;}
+  .contact-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .contact-actions .btn-ghost{border-color:#8A7FA0; color:var(--white);}
+  .contact-actions .btn-ghost:hover{background:var(--white); color:var(--ink);}
+  .contact-actions .btn-primary{background:var(--yellow-soft); border-color:var(--yellow-soft); color:var(--ink);}
+  .contact-actions .btn-primary:hover{background:var(--white); border-color:var(--white);}
+
+  footer{
+    padding:36px 0 56px;
+    text-align:center;
+    color:var(--text-2);
+    font-size:13.5px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Sahithi Paramatmuni</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Business Analyst · Gurgaon</p>
+        <h1>I turn strained client relationships into steady delivery, by closing the gap between engineering teams and the people they build for.</h1>
+        <p class="sub">Two years running delivery governance across international telecom accounts. Now at Masters' Union, building toward roles as a program manager, FOCOS, or project manager.</p>
+
+        <div class="facts-strip">
+          <div class="fact"><span class="fact-num">2+</span><span class="fact-label">years in client delivery</span></div>
+          <div class="fact"><span class="fact-num">2</span><span class="fact-label">international telecom accounts</span></div>
+          <div class="fact"><span class="fact-num">20</span><span class="fact-label">member teams coordinated</span></div>
+          <div class="fact"><span class="fact-num">4</span><span class="fact-label">concurrent workstreams managed</span></div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">View work</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+          <a class="btn btn-ghost" href="http://www.linkedin.com/in/sahithi-paramatmuni" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <img class="hero-photo" src="headshot.jpg" alt="Sahithi Paramatmuni">
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><h2>About</h2></div>
+    <div class="about-grid">
+      <div class="about-block">
+        <img class="about-photo" src="graduation.jpg" alt="Sahithi at her Woxsen University graduation">
+        <h3>Before</h3>
+        <p>Studied Data Science and AI at Woxsen University, graduating on the Dean's List. Led the Rotaract Club as Vice President, ran events for the Debate Club, and wrote data-driven articles on Grand Slam tennis strategy on the side.</p>
+      </div>
+      <div class="about-block">
+        <img class="about-photo" src="evergent.jpg" alt="Sahithi at the Evergent Technologies office">
+        <h3>Now</h3>
+        <p>Jr. Business Analyst at Evergent Technologies, owning delivery governance for two international telecom clients and coordinating a 20-member cross-functional team. Currently studying at Masters' Union in Gurgaon.</p>
+      </div>
+      <div class="about-block">
+        <h3>Next</h3>
+        <p>Roles as a program manager, FOCOS, or project manager, where the work is closing gaps: between requirements and reality, between engineering and the client, between a risk and the team that needs to see it coming.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head"><h2>Selected work</h2></div>
+    <p class="section-kicker">Five pieces of work that show how I think, not just what I delivered.</p>
+
+    <div class="work-list">
+
+      <details class="work-item">
+        <summary>
+          <div class="work-title-row">
+            <span class="work-cat">Professional</span>
+            <span class="work-title">Rebuilding delivery governance</span>
+            <span class="work-one-line">Cutting production incidents from weekly to once every two months.</span>
+          </div>
+          <span class="work-plus">+</span>
+        </summary>
+        <div class="work-body">
+          <div class="work-field"><h4>Problem</h4><p>Production incidents were hitting two international telecom accounts weekly, wearing down client trust and pulling the team into constant firefighting.</p></div>
+          <div class="work-field"><h4>What I did</h4><p>Built incident tracking across severity, ownership, root cause and impact. Ran weekly reviews to catch patterns before they repeated, and introduced hourly updates to clients during live incidents.</p></div>
+          <div class="work-field"><h4>What it showed</h4><p>Incidents dropped from weekly to once every two months. The team moved from reacting to problems to catching them early.</p></div>
+          <div class="work-field work-artefact" data-config-key="project1"><a href="" target="_blank" rel="noopener">View artefact</a></div>
+        </div>
+      </details>
+
+      <details class="work-item">
+        <summary>
+          <div class="work-title-row">
+            <span class="work-cat">Professional</span>
+            <span class="work-title">Untangling scope across four workstreams</span>
+            <span class="work-one-line">Protecting a Phase 1 launch from ambiguous requirements.</span>
+          </div>
+          <span class="work-plus">+</span>
+        </summary>
+        <div class="work-body">
+          <div class="work-field"><h4>Problem</h4><p>Requirements across OTT, DTH and FTTH workstreams were ambiguous enough to put a client's Phase 1 launch at risk.</p></div>
+          <div class="work-field"><h4>What I did</h4><p>Restructured the requirements around the launch's real priorities, pushed back on out-of-scope asks with technical leadership, and broke the work into prioritised, executable pieces.</p></div>
+          <div class="work-field"><h4>What it showed</h4><p>Phase 1 shipped on time. Scope creep dropped, and four concurrent workstreams stayed aligned to one delivery date.</p></div>
+          <div class="work-field work-artefact" data-config-key="project2"><a href="" target="_blank" rel="noopener">View artefact</a></div>
+        </div>
+      </details>
+
+      <details class="work-item">
+        <summary>
+          <div class="work-title-row">
+            <span class="work-cat">Research</span>
+            <span class="work-title">Generative AI adoption and workforce impact</span>
+            <span class="work-one-line">Mixed-method research on how enterprises are actually adopting GenAI.</span>
+          </div>
+          <span class="work-plus">+</span>
+        </summary>
+        <div class="work-body">
+          <div class="work-field"><h4>Problem</h4><p>Enterprises were moving fast on generative AI without a clear read on what it meant for their workforce.</p></div>
+          <div class="work-field"><h4>What I did</h4><p>Combined survey data with a literature review to map how organisations were adopting GenAI and where the friction points were.</p></div>
+          <div class="work-field"><h4>What it showed</h4><p>Produced strategic recommendations for responsible adoption and workforce transformation planning.</p></div>
+          <div class="work-field work-artefact" data-config-key="project3"><a href="" target="_blank" rel="noopener">View artefact</a></div>
+        </div>
+      </details>
+
+      <details class="work-item">
+        <summary>
+          <div class="work-title-row">
+            <span class="work-cat">Analysis</span>
+            <span class="work-title">Grand Slam strategy, by the numbers</span>
+            <span class="work-one-line">Data-driven writing on tennis strategy for Woxsen's sports analytics centre.</span>
+          </div>
+          <span class="work-plus">+</span>
+        </summary>
+        <div class="work-body">
+          <div class="work-field"><h4>Problem</h4><p>Tennis strategy commentary is usually anecdotal. I wanted to test what the data actually said about Grand Slam play.</p></div>
+          <div class="work-field"><h4>What I did</h4><p>Wrote articles for Woxsen's Centre of Excellence for Sports Analytics, applying an analytical lens to a game I have played competitively for over ten years.</p></div>
+          <div class="work-field"><h4>What it showed</h4><p>That the same structured thinking I use in delivery work holds up in a domain I care about outside of work.</p></div>
+          <div class="work-field work-artefact" data-config-key="project4"><a href="" target="_blank" rel="noopener">View artefact</a></div>
+        </div>
+      </details>
+
+      <details class="work-item">
+        <summary>
+          <div class="work-title-row">
+            <span class="work-cat">Leadership</span>
+            <span class="work-title">Running a 25-member committee</span>
+            <span class="work-one-line">Vice President, Rotaract Club of Woxsen University.</span>
+          </div>
+          <span class="work-plus">+</span>
+        </summary>
+        <div class="work-body">
+          <div class="work-field"><h4>Problem</h4><p>A 25-member student committee needed to coordinate community initiatives without a full-time structure behind it.</p></div>
+          <div class="work-field"><h4>What I did</h4><p>Led execution across the committee, coordinating cross-functional initiatives and running interactive fundraising campaigns supporting local schools.</p></div>
+          <div class="work-field"><h4>What it showed</h4><p>Higher student engagement and stronger donations, and recognition as Best Vice President across Woxsen's student clubs.</p></div>
+          <div class="work-field work-artefact" data-config-key="project5"><a href="" target="_blank" rel="noopener">View artefact</a></div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="padding-top:0;">
+  <div class="exp-strip">
+    <div class="wrap">
+      <div class="exp-numbers">
+        <div><div class="exp-num">2+</div><div class="exp-num-label">years in delivery</div></div>
+        <div><div class="exp-num">2</div><div class="exp-num-label">global telecom accounts</div></div>
+        <div><div class="exp-num">20</div><div class="exp-num-label">member teams led</div></div>
+        <div><div class="exp-num">4</div><div class="exp-num-label">workstreams at once</div></div>
+        <div><div class="exp-num">318</div><div class="exp-num-label">GRE score</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="roles">
+      <div class="role-row">
+        <div class="role-meta">2024 to 2026<br>Hyderabad</div>
+        <div>
+          <div class="role-title">Jr. Business Analyst</div>
+          <div class="role-org">Evergent Technologies</div>
+          <ul class="role-bullets">
+            <li>Owned delivery for 2 international telecom accounts, coordinating 20-member cross-functional teams across Product, Engineering, QA, BI and Support.</li>
+            <li>Reduced production incidents from weekly to once every 2 months through governance and proactive issue reviews.</li>
+            <li>Restructured ambiguous requirements to protect timelines and reduce scope creep, enabling on-time Phase 1 delivery.</li>
+            <li>Took over international client delivery independently within 2 months of joining.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-row">
+        <div class="role-meta">Jun to Jul 2023<br>Hyderabad</div>
+        <div>
+          <div class="role-title">Project Intern</div>
+          <div class="role-org">Cigniti Technologies</div>
+          <ul class="role-bullets">
+            <li>Researched causal inference and A/B testing frameworks for enterprise decision-making.</li>
+            <li>Authored findings on AI recognised by the Manager, Artificial Intelligence.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-line">
+      <b>Business & strategy:</b> Stakeholder management, cross-functional leadership, program management, risk management, scope management, process optimisation.
+      <br><b>Operations:</b> Executive communication, operating reviews, initiative management, project planning, Agile, Waterfall.
+      <br><b>Tools:</b> JIRA, Smartsheet, Excel, Google Suite, AWS Cloud, SQL (basic), Power BI.
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><h2>Education</h2></div>
+    <div class="edu-list">
+      <div class="edu-row">
+        <div class="edu-meta">2026 to Present<br>Gurgaon</div>
+        <div>
+          <div class="edu-inst">Masters' Union</div>
+          <div class="edu-detail">PGP in Technology & Business Management</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-meta">2021 to 2024<br>Hyderabad</div>
+        <div>
+          <div class="edu-inst">Woxsen University</div>
+          <div class="edu-detail">BBA, Data Science & AI. CGPA 3.44, Dean's List.</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-meta">2018 to 2019<br>Hyderabad</div>
+        <div>
+          <div class="edu-inst">DRS International School</div>
+          <div class="edu-detail">IBDP, Class XII, 71%. Deputy Sports Captain, Community Service Captain.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="section-head"><h2>Achievements</h2></div>
+    <div class="ach-list">
+      <div class="ach-item">Awarded Best Vice President across student clubs at Woxsen University for leadership and strategic planning.</div>
+      <div class="ach-item">Earned Dean's List recognition for academic merit, Woxsen batch of 2024.</div>
+      <div class="ach-item">Scored 318 on the GRE.</div>
+      <div class="ach-item">State-level tennis champion, U-12 and U-14, Hyderabad, after 10+ years playing competitively.</div>
+      <div class="ach-item">Research on causal inference and A/B testing at Cigniti Technologies recognised by the Manager, Artificial Intelligence.</div>
+    </div>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="section-head"><h2>Writing</h2></div>
+    <p class="section-kicker">An original piece, not pulled from a report.</p>
+    <div class="writing-piece">
+      <h3>The incident nobody saw coming was always visible somewhere</h3>
+      <p class="writing-meta">Sahithi Paramatmuni</p>
+
+      <p>For most of my first year managing delivery on two telecom accounts, incidents felt like weather. They arrived, we responded, we moved on, and the next one arrived a few days later. It took me a while to notice that this framing was doing us a disservice. Weather is unpredictable by nature. Our incidents were not. They were patterns we had not yet organised ourselves to see.</p>
+
+      <p>The turning point was small and unglamorous. Instead of treating each incident as a one-off to be closed and filed, I started tracking every one of them against four fields: severity, ownership, root cause and impact. Nothing about this was clever. It was closer to bookkeeping than strategy. But bookkeeping, done consistently, turns scattered events into a record you can actually read.</p>
+
+      <p>Within a few weekly reviews, the record started talking back. The same root cause kept showing up under different symptoms. The same handoff between two teams kept producing the same kind of delay. What had looked like a string of unrelated fires was, in fact, a small number of structural gaps repeating themselves. Once we could see the pattern, fixing it stopped being a matter of heroics during an incident and became a matter of closing the gap before the next one hit.</p>
+
+      <p>This is the part of business analysis that I think gets undersold. The job is often described in terms of stakeholder management or communication, and those matter. But underneath both is something more basic: the discipline of making a system legible enough that the people running it can act on what it is actually doing, not on what it feels like it is doing in the moment. A team firefighting weekly incidents believes it is unlucky. A team that can see its own incident data usually discovers it is not unlucky at all. It is just operating on a gap that nobody has named yet.</p>
+
+      <p>The same logic showed up when I moved from incident governance to requirements work on a Phase 1 launch spanning four workstreams. Ambiguous requirements are their own version of weather: they feel unpredictable until someone sits down and sorts them by what the business actually needs versus what has simply accumulated in a backlog. The unglamorous move, again, was structural. Break the ambiguity into pieces, prioritise against the real launch date, and push back on anything that does not serve it. The launch shipped on time not because anyone worked harder, but because the requirements became something the team could see clearly enough to act on.</p>
+
+      <p>I keep coming back to this because I think it is the actual shape of the roles I want next, whether that is program management, FOCOS, or project management. All three get framed as coordination jobs, and they are, but coordination without visibility is just noise management. What I want to keep doing is the quieter work underneath it: building the tracking, the reviews and the structures that let a team stop guessing and start seeing. It is less dramatic than firefighting. It is also the only version of the job that actually reduces the number of fires.</p>
+
+      <div class="writing-note">Draft written for this portfolio based on your Evergent and Phase 1 delivery work. Please read it closely and edit anything that does not sound like you before this goes live, since a writing sample should be entirely in your own voice.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's talk about program manager, FOCOS, or project manager roles.</h2>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:sahithi.paramatmuni2027@mastersunion.org">Email me</a>
+        <a class="btn btn-ghost" href="http://www.linkedin.com/in/sahithi-paramatmuni" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+        <a class="btn btn-ghost" href="resume.pdf" download>Download resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Sahithi Paramatmuni · Gurgaon
+</footer>
+
+<script>
+  // Config block: any artefact URL left empty removes its own element from the page,
+  // so the site never shows a broken or dead link before every artefact exists.
+  const CONFIG = {
+    project1: "",
+    project2: "",
+    project3: "",
+    project4: "",
+    project5: ""
+  };
+
+  document.querySelectorAll('[data-config-key]').forEach(el => {
+    const key = el.getAttribute('data-config-key');
+    const url = CONFIG[key];
+    if (!url) {
+      el.remove();
+    } else {
+      const link = el.querySelector('a');
+      if (link) link.setAttribute('href', url);
+    }
+  });
+</script>
+
+</body>
+</html>

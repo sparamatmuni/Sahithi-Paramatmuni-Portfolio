@@ -340,7 +340,11 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 .pol.wide{width:min(420px,100%)}
 .pol figcaption{font:700 21px/1.1 var(--f-hand);color:var(--plum);padding:10px 4px 14px;text-align:center}
 .pol::before{content:"";position:absolute;left:50%;top:-12px;width:84px;height:24px;margin-left:-42px;background:rgba(246,185,200,.7);rotate:-3deg}
-.table-head{align-items:center!important}
+.table-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,4vw,56px);row-gap:14px;align-items:end!important}
+.table-head > div{grid-column:1;grid-row:1;min-width:0}
+.table-head > p{grid-column:1;grid-row:2}
+.table-head .me{grid-column:2;grid-row:1 / span 2;align-self:center}
+@media(max-width:620px){.table-head{grid-template-columns:1fr}.table-head .me{grid-column:1;grid-row:3;justify-self:start}}
 .me{width:min(190px,40vw);--r:4deg;flex:none}
 .me figcaption{font-size:20px}
 @media(max-width:620px){.me{width:150px}}

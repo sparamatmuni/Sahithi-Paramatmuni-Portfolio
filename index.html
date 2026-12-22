@@ -666,10 +666,11 @@ let opened=false;const seen=new Set();
 document.documentElement.classList.add('closed');
 $('#dots').innerHTML=ORDER.map(()=>'<i></i>').join('');
 function updateCount(){$('#cnt').textContent=`${seen.size} of 11 opened`;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',seen.has(ORDER[i])));}
-let boxTL=null,spilled=false,acc=0;
+let boxTL=null,spilled=false,acc=0,lockUntil=0;
+const holdTop=ms=>{lockUntil=Math.max(lockUntil,performance.now()+ms);scrollTo(0,0);};
 function spill(){if(spilled)return;spilled=true;opened=true;
  const objs=$$('#spread .obj');const bx=$('#bx').getBoundingClientRect();const cx=bx.left+bx.width/2,cy=bx.top+bx.height*.45;
- document.documentElement.classList.remove('closed');$('.box-stage').style.display='flex';
+ document.documentElement.classList.remove('closed');holdTop(1400);$('.box-stage').style.display='flex';
  objs.forEach((o,i)=>{const r=o.getBoundingClientRect();gsap.fromTo(o,{x:cx-(r.left+r.width/2),y:cy-(r.top+r.height/2),scale:.15,rotation:gsap.utils.random(-60,60),opacity:0},{x:0,y:0,scale:1,rotation:0,opacity:1,duration:1.2,ease:'expo.out',delay:.05*i,onComplete:()=>{gsap.set(o,{clearProps:'transform,translate,rotate,scale'});['transform','translate','rotate','scale'].forEach(k=>o.style.removeProperty(k));}});});
  gsap.to('.table-head',{opacity:1,duration:.8,delay:.9});
  gsap.to('.box-stage',{opacity:0,y:80,duration:.8,ease:'power2.in',delay:.2,onComplete:()=>{$('.box-stage').style.display='';$('.box-stage').style.opacity='';}});}
@@ -685,16 +686,16 @@ function buildBox(){if(boxTL)return;$('#bx').style.animation='none';gsap.set('.t
   .to('#lid',{y:-260,x:140,rotation:-38,opacity:0,duration:.6,ease:'power2.in'})
   .to('#bxglow',{opacity:1,scale:1.6,duration:.5},'<.1');}
 function openBox(){if(opened||spilled)return;
- if(!MOTION){opened=true;document.documentElement.classList.remove('closed');return;}
- opened=true;buildBox();gsap.killTweensOf(boxTL);const left=1-boxTL.progress();
+ if(!MOTION){opened=true;document.documentElement.classList.remove('closed');holdTop(800);return;}
+ opened=true;buildBox();gsap.killTweensOf(boxTL);const left=1-boxTL.progress();holdTop(Math.max(.25,1.6*left)*1000+1400);
  gsap.to(boxTL,{progress:1,duration:Math.max(.25,1.6*left),ease:'none',onComplete:spill});}
 // scroll / swipe / keys open the box gradually
 function nudge(d){if(opened)return;if(!MOTION){openBox();return;}buildBox();acc=Math.min(1,Math.max(0,acc+d));
  if(acc>=1){openBox();return;}gsap.to(boxTL,{progress:acc*.92,duration:.45,ease:'power2.out',overwrite:true});}
-addEventListener('wheel',e=>{if(opened)return;e.preventDefault();nudge(window.gsap?e.deltaY/700:1);},{passive:false});
+addEventListener('wheel',e=>{if(performance.now()<lockUntil){e.preventDefault();lockUntil=Math.max(lockUntil,performance.now()+400);if(scrollY)scrollTo(0,0);return;}if(opened)return;e.preventDefault();nudge(window.gsap?e.deltaY/700:1);},{passive:false});
 let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',e=>{if(opened||ty===null)return;e.preventDefault();const y=e.touches[0].clientY;nudge((ty-y)/260);ty=y;},{passive:false});
-addEventListener('keydown',e=>{if(opened)return;if(['ArrowDown','PageDown','End',' '].includes(e.key)&&e.target===document.body){e.preventDefault();openBox();}});
+addEventListener('touchmove',e=>{if(performance.now()<lockUntil){e.preventDefault();lockUntil=Math.max(lockUntil,performance.now()+400);return;}if(opened||ty===null)return;e.preventDefault();const y=e.touches[0].clientY;nudge((ty-y)/260);ty=y;},{passive:false});
+addEventListener('keydown',e=>{if(opened&&performance.now()<lockUntil&&['ArrowDown','PageDown','End',' '].includes(e.key)){e.preventDefault();return;}if(opened)return;if(['ArrowDown','PageDown','End',' '].includes(e.key)&&e.target===document.body){e.preventDefault();openBox();}});
 $('#bx').addEventListener('click',openBox);$('#openbox').addEventListener('click',openBox);
 $('#brand').addEventListener('click',e=>{e.preventDefault();if(!$('#chap').hidden)closeChap();scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
 $('#navcontact').addEventListener('click',()=>{openBox();setTimeout(()=>openChap('envelope'),opened&&MOTION?0:0);});

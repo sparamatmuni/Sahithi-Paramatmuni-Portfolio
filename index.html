@@ -222,6 +222,7 @@ html:not(.closed) .box-stage{display:none}
 .chap-obj .idx{position:absolute;left:18px;top:16px;font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .chap-txt{overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:22px;min-width:0}
 .chap-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:calc(clamp(22px,4vw,48px) * -1);margin-top:calc(clamp(22px,4vw,48px) * -1);padding-block:14px;background:var(--lilac-50);z-index:3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--plum);background:var(--lilac-50);color:var(--plum);font-size:22px;cursor:pointer;flex:none}
 .chap-txt h2{font-size:clamp(44px,6vw,86px);font-weight:900}
 .note{font:700 clamp(22px,2.6vw,30px)/1.15 var(--f-hand);color:var(--lilac-deep);margin:0;max-width:34ch}
@@ -367,8 +368,28 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 .table-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,4vw,56px);row-gap:14px;align-items:end!important}
 .table-head > div{grid-column:1;grid-row:1;min-width:0}
 .table-head > p{grid-column:1;grid-row:2}
-.table-head .me{grid-column:2;grid-row:1 / span 2;align-self:center}
-@media(max-width:620px){.table-head{grid-template-columns:1fr}.table-head .me{grid-column:1;grid-row:3;justify-self:start}}
+.table-head .me{grid-column:2;grid-row:1 / span 3;align-self:center}
+.table-head > .ask{grid-column:1;grid-row:3;max-width:640px;margin-top:6px;min-width:0}
+@media(max-width:620px){.table-head{grid-template-columns:1fr}.table-head .me{grid-column:1;grid-row:4;justify-self:start}.table-head > .ask{grid-row:3}}
+.ask-l{display:flex;align-items:center;gap:10px;font:700 clamp(24px,2.6vw,30px)/1 var(--f-hand);color:var(--lilac-deep);margin:0 0 10px}
+.ask-l svg{width:34px;height:22px;flex:none}
+.ask form{display:flex;gap:8px;background:#fff;border:1.5px solid var(--plum);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 10px 24px -16px rgba(42,30,63,.45)}
+.ask input{flex:1;min-width:0;border:0;background:none;font:500 16px var(--f-body);color:var(--plum);outline:none}
+.ask input::placeholder{color:var(--muted)}
+.ask form:focus-within{box-shadow:0 0 0 3px var(--lilac)}
+.ask button.send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--plum);color:var(--lilac-50);font-size:20px;cursor:pointer}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ask-chips button{border:1px solid var(--line);background:var(--lilac-50);color:var(--plum);border-radius:999px;padding:6px 12px;font:500 13px var(--f-body);cursor:pointer}
+.ask-chips button:hover{background:var(--lilac-100);border-color:var(--lilac)}
+.thread{display:grid;gap:10px;margin-top:14px;max-height:360px;overflow-y:auto;padding-right:4px}
+.thread:empty{display:none}
+.bub{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45}
+.bub.q{justify-self:end;background:var(--plum);color:var(--lilac-50);border-bottom-right-radius:6px}
+.bub.a{justify-self:start;background:#fff;color:var(--plum);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub.a .go{display:inline-block;margin-top:8px;border:1.5px solid var(--plum);background:var(--lilac-100);color:var(--plum);border-radius:999px;padding:4px 12px;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.dots3{display:inline-flex;gap:4px}.dots3 i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bl 1s infinite}.dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.ask-note{font:12px var(--f-body);color:var(--muted);margin:8px 0 0}
 .me{width:min(190px,40vw);--r:4deg;flex:none}
 .me figcaption{font-size:20px}
 @media(max-width:620px){.me{width:150px}}
@@ -424,6 +445,13 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
       <div class="table-head">
         <div><p class="eyebrow">The memory box · 11 keepsakes</p><h2>Pick something <em>up.</em></h2></div>
         <p>I’ve always kept little things from every part of my life. Each one holds a chapter. Tap one to open it. On a laptop, you can drag them around too.</p>
+        <div class="ask" id="ask">
+          <p class="ask-l"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M2 4c8 14 20 14 28 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 6l6 4-6 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>or ask me something</p>
+          <form id="askf" autocomplete="off"><label for="askq" class="sr">Ask Sahithi a question</label><input id="askq" type="text" maxlength="200" placeholder="e.g. What did you do at Evergent?"><button class="send" type="submit" aria-label="Ask">↑</button></form>
+          <div class="ask-chips" id="askc"></div>
+          <div class="thread" id="thread" aria-live="polite"></div>
+          <p class="ask-note">Answers come from my portfolio, not a live AI.</p>
+        </div>
         <figure class="pol me"><img src="img/headshot.jpg" alt="Sahithi Paramatmuni in a black blazer and striped shirt" width="733" height="1100"><figcaption>hi, I’m Sahithi</figcaption></figure>
       </div>
       <div class="spread" id="spread">
@@ -695,7 +723,7 @@ function nudge(d){if(opened)return;if(!MOTION){openBox();return;}buildBox();acc=
 addEventListener('wheel',e=>{if(performance.now()<lockUntil){e.preventDefault();lockUntil=Math.max(lockUntil,performance.now()+400);if(scrollY)scrollTo(0,0);return;}if(opened)return;e.preventDefault();nudge(window.gsap?e.deltaY/700:1);},{passive:false});
 let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchmove',e=>{if(performance.now()<lockUntil){e.preventDefault();lockUntil=Math.max(lockUntil,performance.now()+400);return;}if(opened||ty===null)return;e.preventDefault();const y=e.touches[0].clientY;nudge((ty-y)/260);ty=y;},{passive:false});
-addEventListener('keydown',e=>{if(opened&&performance.now()<lockUntil&&['ArrowDown','PageDown','End',' '].includes(e.key)){e.preventDefault();return;}if(opened)return;if(['ArrowDown','PageDown','End',' '].includes(e.key)&&e.target===document.body){e.preventDefault();openBox();}});
+addEventListener('keydown',e=>{if(opened&&performance.now()<lockUntil&&e.target===document.body&&['ArrowDown','PageDown','End',' '].includes(e.key)){e.preventDefault();return;}if(opened)return;if(['ArrowDown','PageDown','End',' '].includes(e.key)&&e.target===document.body){e.preventDefault();openBox();}});
 $('#bx').addEventListener('click',openBox);$('#openbox').addEventListener('click',openBox);
 $('#brand').addEventListener('click',e=>{e.preventDefault();if(!$('#chap').hidden)closeChap();scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
 $('#navcontact').addEventListener('click',()=>{openBox();setTimeout(()=>openChap('envelope'),opened&&MOTION?0:0);});
@@ -726,6 +754,53 @@ $('#chap').addEventListener('click',e=>{if(e.target.id==='chap')closeChap()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#chap').hidden)closeChap()});
 $('#toastgo').onclick=()=>{$('#toast').hidden=true;openChap('envelope');};
 
+
+/* ---------- ask me something ---------- */
+{const QA=[
+ {k:['hi','hello','hey','hola'],a:'Hi! Ask me about my work, studies, projects, sports or travels.'},
+ {k:['thank','thanks','great','cool','nice'],a:'Anytime! Tap a keepsake on the table for the full story.'},
+ {k:['who are you','about you','yourself','introduce','who is','sahithi'],a:'I’m Sahithi. I spent 2+ years as a Program Manager – Business Analyst at Evergent, running launches for international OTT, pay-TV and broadband clients. Now I’m doing a PGP at Masters’ Union, Gurgaon.',go:'pass'},
+ {k:['conflict','push back','pushback','escalat','difficult','pressure','disagree','manager'],a:'A client escalated for next-week delivery with a full queue. I walked them and my manager through Dev → QA → testing, held a realistic date, and we delivered on schedule.',go:'id'},
+ {k:['ai','genai','claude','research','artificial'],a:'I built BASIK’s store with Claude, and researched how enterprises adopt generative AI and what it means for their workforce.',go:'label'},
+ {k:['evergent','work','job','experience','role','company','did you do','responsib','program manager','business analyst'],a:'At Evergent (Jan 2024 – Apr 2026) I ran launches for 2 international clients across OTT, DTH and FTTH, coordinating a 20-person Dev, QA, BI and Support team.',go:'id'},
+ {k:['incident','tracker','outage','issue','p1','reduce'],a:'No incident tracker existed, so I built one: severity, root cause, owner and impact, reviewed weekly. Incidents fell 10–15% in 3 months, then from weekly to once every 2 months.',go:'id'},
+ {k:['promot','fast','trainee','ownership','grow','quick'],a:'I joined as a trainee meant to shadow a BA. Within 2 months I took over an international account from a senior PM.',go:'id'},
+ {k:['client','venezuela','uruguay','stakeholder','customer'],a:'I was the primary contact for a Venezuelan client’s 3 workstreams, aligning 6 stakeholder groups. Hourly updates during incidents replaced 4–5 hour gaps.',go:'id'},
+ {k:['launch','football','phase','scope','deadline','brd','requirement','gtm'],a:'A vague, year-old BRD made a 3–4 month launch look like 12+ months. I split it into 2 phases, and Phase 1 went live on time for football season.',go:'id'},
+ {k:['commercial','cashback','churn','pitch','sales','sell','revenue','business sense'],a:'I matched a tier-based cashback offer to a client’s churn and co-pitched it; they adopted it. At Masters’ Union, my team’s D2C brand made ₹1.2L in 2 months, and I ran stall sales.',go:'label'},
+ {k:['cigniti','intern'],a:'At Cigniti (Jun–Jul 2023) I researched causal inference and A/B testing. My findings were recognised by the Manager – Artificial Intelligence.',go:'id'},
+ {k:['education','college','degree','study','studied','woxsen','cgpa','gpa','gre','school','grades','bba','certif'],a:'BBA in Data Science & AI from Woxsen (CGPA 3.44, Dean’s List), GRE 318, and now a PGP in Technology & Business Management at Masters’ Union.',go:'report'},
+ {k:['masters union','masters’ union','mu','mba','pgp','why now','why did you leave','career change','left','gurgaon'],a:'Most of my choices so far were made for me. I did well anyway, but I left a job that was going well to find out what I actually enjoy. Masters’ Union is where I’m choosing on purpose.',go:'pass'},
+ {k:['skill','strength','good at','best at','superpower'],a:'Program management, launch planning, stakeholder management, risk and scope management. Each one is backed by a story in the Skills keepsake.',go:'pins'},
+ {k:['tool','jira','sql','excel','smartsheet','technical','software','shopify'],a:'JIRA, Smartsheet, Excel, SQL (basic), A/B testing, Shopify, Shiprocket and GenAI tools.',go:'pins'},
+ {k:['basik','dropship','d2c','store','project','startup','brand'],a:'BASIK Store: a D2C brand of bottles, mugs and lunch boxes. We built the Shopify store with Claude, and I owned packaging, shipping and stall sales. ₹1.2L team revenue in 2 months.',go:'label'},
+ {k:['leader','rotaract','vp','vice president','debate','club','volunteer'],a:'As Rotaract Vice President I led a 25-member committee and designed a Wheel of Fortune fundraiser that funded a cricket kit for a local school. I was named Best VP, #1 of 250+.',go:'rosette'},
+ {k:['award','achievement','proud','accomplish','win','won'],a:'Best Vice President (#1 of 250+), state tennis champion at U-12 and U-14, Dean’s List, GRE 318, and a pickleball finalist at Masters’ Union.',go:'rosette'},
+ {k:['sport','tennis','pickleball','padel','run','marathon','10k','fitness','play'],a:'10+ years of competitive tennis with 2 state titles, a pickleball finalist at Masters’ Union, and a 10K finisher at the Hyderabad Marathon.',go:'ball'},
+ {k:['travel','country','countries','visited','places','trip','been to'],a:'8 places so far: the US, Spain, the Netherlands, Switzerland, France, Singapore, Goa and Kerala.',go:'travel'},
+ {k:['bake','baking','cake','cook','hobby','hobbies','free time','fun','weekend'],a:'I bake for family events, from anniversary cakes to brownies. I also play pickleball, padel and tennis, and watch a lot of F1.',go:'recipe'},
+ {k:['weakness','improve','working on','struggle'],a:'I’m still figuring out which kind of work I enjoy most. I see that as a strength: it keeps me open and ready for new challenges.',go:'pass'},
+ {k:['language','spanish','speak'],a:'I can frame basic sentences in Spanish, enough for small talk with my Venezuelan client before our calls.',go:'id'},
+ {k:['looking for','open to','hire','hiring','role you want','opportunit','next','internship role'],a:'Program, project and client-facing roles. Open the envelope to reach me.',go:'envelope'},
+ {k:['contact','email','reach','linkedin','resume','cv','phone','connect'],a:'Email sparamatmuni@gmail.com or sahithi.paramatmuni2027@mastersunion.org, or find me on LinkedIn. My resume is in the envelope.',go:'envelope'},
+ {k:['where are you','where do you','you from','you based','you live','hometown','grew up','hyderabad'],a:'I grew up in Hyderabad and I’m now in Gurgaon for Masters’ Union.',go:'pass'},
+ {k:['essay','write','writing','blog'],a:'I wrote a short piece on why incidents that seem random usually aren’t. It’s in the notebook.',go:'notebook'}
+];
+const NAMES={pass:'My story',id:'Work',report:'College',rosette:'Achievements',pins:'Skills',label:'Projects',ball:'Sports',travel:'Travel',recipe:'Baking',notebook:'Writing',envelope:'Contact'};
+const CHIPS=['What did you do at Evergent?','Why Masters’ Union?','What are your strengths?','What’s your proudest achievement?','Where have you travelled?','How can I reach you?'];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GEN=new Set(['run','play','win','won','next','fun','great','cool','nice','left','grow','quick','fast','write','speak','store','brand','trip','places','phone','connect','issue','reduce','pressure','manager','improve','proud','based','mu']);
+const OFF=['Ha, that one’s not in my memory box! Ask me about my work, studies, projects, sports or travels instead.','That’s outside what this box holds. Happy to talk about my work, my time at Masters’ Union, or my travels though!','Hmm, I can’t answer that one here. Try asking about Evergent, BASIK Store, tennis or baking.'];let offI=0;
+const match=q=>{const t=' '+q.toLowerCase().replace(/[^a-z0-9’' ]+/g,' ').replace(/\s+/g,' ')+' ';let best=null,bs=0;
+ QA.forEach(x=>{let sc=0;x.k.forEach(k=>{const short=k.length<=3;if(short?t.includes(' '+k+' '):t.includes(k))sc+=GEN.has(k)?1:k.length>5||k.includes(' ')?3:2;});if(sc>bs){bs=sc;best=x;}});return bs>=2?best:null;};
+const th=$('#thread'),inp=$('#askq');
+const add=(cls,html)=>{const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;th.appendChild(d);th.scrollTop=th.scrollHeight;return d;};
+const ask=q=>{q=q.trim();if(!q)return;add('q',esc(q));const typing=add('a','<span class="dots3"><i></i><i></i><i></i></span>');
+ const m=match(q);setTimeout(()=>{typing.innerHTML=m?esc(m.a)+(m.go?`<br><button type="button" class="go" data-k="${m.go}">Open ${NAMES[m.go]} →</button>`:''):esc(OFF[offI++%OFF.length]);th.scrollTop=th.scrollHeight;},reduce?0:550);};
+$('#askc').innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
+$$('#askc button').forEach(b=>b.onclick=()=>ask(b.textContent));
+$('#askf').addEventListener('submit',e=>{e.preventDefault();ask(inp.value);inp.value='';});
+th.addEventListener('click',e=>{const b=e.target.closest('.go');if(b)openChap(b.dataset.k);});}
 /* ---------- pick up / drag ---------- */
 const R=o=>parseFloat(o.style.getPropertyValue('--r'))||0;
 $$('#spread .obj').forEach(o=>{

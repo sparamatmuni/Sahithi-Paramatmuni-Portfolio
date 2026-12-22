@@ -341,6 +341,21 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 
 .tfb{border:1.5px solid var(--plum);background:none;color:var(--plum);border-radius:999px;padding:5px 12px;font:600 13px var(--f-body);cursor:pointer}
 .tfb[aria-pressed="true"]{background:var(--plum);color:var(--lilac-50)}
+.chap-obj{display:flex!important;flex-direction:column;align-items:center;justify-content:safe center;gap:26px;overflow-y:auto!important}
+.obj-slot{display:grid;place-items:center;padding:34px 0 8px}
+.glance{width:min(100%,300px);background:var(--cream);border-radius:14px;padding:16px 18px 18px;box-shadow:0 14px 24px -14px rgba(42,30,63,.35);rotate:-1.5deg;position:relative}
+.glance::before{content:"";position:absolute;left:50%;top:-10px;width:70px;height:20px;margin-left:-35px;background:rgba(205,184,245,.75);rotate:3deg}
+.gl-h{display:block;font-size:24px;color:var(--lilac-deep);margin-bottom:8px}
+.glance ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.glance li{display:flex;align-items:baseline;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:7px;min-width:0}
+.glance li:last-child{border:0;padding-bottom:0}
+.glance b{font:900 22px/1 var(--f-giant);text-transform:uppercase;white-space:nowrap}
+.glance span{font-size:13px;color:var(--muted)}
+.side-pol{width:min(230px,70%)!important}
+.m-only{display:none}
+.photos:has(> .m-only:only-child){display:none}
+.pts{margin:0;padding-left:18px;display:grid;gap:6px}
+@media(max-width:820px){.chap-obj .glance,.chap-obj .side-pol{display:none}.m-only{display:block}.photos:has(> .m-only:only-child){display:flex}.chap-obj{justify-content:center}.obj-slot{padding:10px 0 0}}
 .photos{display:flex;flex-wrap:wrap;gap:22px;padding:8px 4px 10px}
 .pol{margin:0;background:#fff;padding:10px 10px 0;border-radius:3px;box-shadow:0 14px 24px -12px rgba(42,30,63,.35);rotate:var(--r,0deg);width:min(250px,100%);position:relative}
 .pol img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--lilac-100)}
@@ -428,7 +443,7 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
         </button>
         <button type="button" class="obj o-id" data-k="id" style="--r:5deg" aria-label="Work: office ID card">
           <span class="lan"></span>
-          <div class="idc"><span class="idc-top">Evergent · 2024–2026</span><span class="idc-ph">SP</span><b>Sahithi P.</b><span>Management Trainee → Business Analyst</span><span class="barcode"></span></div>
+          <div class="idc"><span class="idc-top">Evergent · 2024–2026</span><span class="idc-ph">SP</span><b>Sahithi P.</b><span>Program Manager – Business Analyst</span><span class="barcode"></span></div>
           <span class="peek">Work</span>
         </button>
         <button type="button" class="obj o-ros" data-k="rosette" style="--r:-6deg" aria-label="Achievements: rosette">
@@ -445,7 +460,7 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
         </button>
         <button type="button" class="obj o-label" data-k="label" style="--r:-3deg" aria-label="Projects: BASIK Store shipping label">
           <div class="lbl"><div class="lbl-h"><b>BASIK STORE</b><span>bottles · mugs · lunch boxes</span></div>
-            <div class="lbl-b"><span>SHIP VIA</span><b>Shiprocket</b></div><div class="lbl-b"><span>TEAM REVENUE</span><b>₹1.34L</b></div>
+            <div class="lbl-b"><span>SHIP VIA</span><b>Shiprocket</b></div><div class="lbl-b"><span>TEAM REVENUE</span><b>₹1.2L</b></div>
             <span class="barcode"></span><span class="fragile">Handle with care</span></div>
           <span class="peek">Projects</span>
         </button>
@@ -484,59 +499,43 @@ const ORDER=['pass','id','report','rosette','pins','label','ball','travel','reci
 
 /* ---------- content ---------- */
 const STORIES=[
- {t:'From trainee to client owner',m:'2 months',
-  p:'I joined as a Management Trainee, expecting to shadow a Business Analyst for months before owning anything.',
-  d:'My first task was a KYC repository. My manager noticed how quickly I worked and the questions I asked, and within one to two months gave me the Venezuelan client. I became their main point of contact across DTH, FTTH and OTT, coordinating a 20-person team that included colleagues with four or more years more experience than me.',
-  o:'When I resigned to study, the client told our Account Manager they were comfortable with me and would have liked me to stay involved.'},
- {t:'The football-season deadline',m:'2 phases',
-  p:'The requirements document had been signed about a year earlier and was vague. Read literally, a project expected to take 3 to 4 months looked like more than a year, and the client needed it live before football season.',
-  d:'I brought the Tech Lead, the Account Manager and the client together. We re-gathered the requirements, separated what the product already did from what was new, and split the launch into two phases. I set the plan and timelines.',
-  o:'I handed the plan to the next PM before I left. Phase 1 was delivered on time, within a day or two of the date we set.'},
- {t:'Standing by my team’s estimate',m:'ETA held',
-  p:'The client treated every request as top priority. Once they wanted a new requirement delivered the following week, with other work already in the queue.',
-  d:'I explained the sequence of development, QA and testing, offered a realistic date, and asked them to adjust their third-party commitments. They escalated to my manager, who questioned my timeline. I stood by the team and walked through the effort involved.',
-  o:'My manager backed me, the client accepted the date, and we delivered on it. We also agreed that urgent requests would come to us earlier.'},
- {t:'The cashback idea',m:'Promo live',
-  p:'The client was losing customers and looking for promotions to win new ones and keep the ones they had. The Account Manager asked me to research what we could pitch.',
-  d:'I went through promotions the company had built for other clients and checked each against this client’s business. A tier-based cashback promotion fit best. I validated it with the Account Manager, and we pitched it to the client together.',
-  o:'The client liked it, and the promotion was implemented.'},
- {t:'A risky deploy, made safe',m:'Signed off',
-  p:'A large feature was ready, but its deployment took longer than a normal release, and the client wanted it in production on one specific day.',
-  d:'Saying no wasn’t an option, so the team proposed a phased deployment: the interface and part of the backend first, data warehouse updates later. I explained the trade-offs to the client on a call and by email, and asked for their written confirmation.',
-  o:'The client got the release on their date, with the risks agreed and on record.'}
+ {t:'Trainee to account owner',m:'2 months',p:'Joined as a trainee, meant to shadow a BA.',d:'Took over a Venezuelan account from a senior PM. Became primary contact for 3 workstreams.',o:'When I left, the client said they’d have liked me to stay on.'},
+ {t:'The football-season launch',m:'2 phases',p:'A vague, year-old BRD made a 3–4 month launch look like 12+ months.',d:'Re-scoped with the Tech Lead, Account Manager and client. Split it into 2 phases.',o:'Phase 1 went live on time for football season, after my handover.'},
+ {t:'Holding the ETA',m:'On schedule',p:'Client escalated for next-week delivery with a full queue.',d:'Walked the client and my manager through Dev → QA → testing. Held a realistic date.',o:'Delivered on schedule. Urgent asks now come earlier.'},
+ {t:'The cashback offer',m:'Adopted',p:'Client was losing subscribers.',d:'Matched a tier-based cashback offer to their churn. Co-pitched it with the Account Manager.',o:'The client adopted it.'},
+ {t:'A 2-stage rollout',m:'Signed off',p:'Urgent go-live for a feature too big for one release.',d:'Proposed UI and backend first, data warehouse later. Explained the trade-offs.',o:'Written client sign-off and an on-date release.'}
 ];
 const SKILLS=[
- ['Stakeholder management','p1',['Held a realistic ETA through a client escalation (Work)','Hourly updates instead of 4 to 5 hours of silence (Work)']],
- ['Client relationships','p3',['A client who wanted me to stay involved (Work)','Small talk in Spanish about F1 and tennis (Work)']],
- ['Scope & priorities','p2',['A year-long reading cut into two phases (Work)','Pushed back when everything was top priority (Work)']],
- ['Risk & governance','p5',['Incident log by severity, root cause, owner and impact (Work)','Phased deploy with written client sign-off (Work)']],
- ['Commercial instinct','p4',['Matched a cashback promotion to client churn (Work)','₹1.34L team revenue, online and at our stall (Projects)']],
- ['Coordination','p6',['20 people across Dev, QA, BI and Support (Work)','A 25-member Rotaract committee (Achievements)']],
- ['Building with AI','p4',['A live Shopify store built with Claude (Projects)','Learning how far AI agents can take an idea (My story)']],
- ['Research & analysis','p1',['GenAI adoption research: surveys plus literature review (College)','Causal inference and A/B testing findings at Cigniti (Work)','Data-driven Grand Slam strategy writing (Sports)']]
+ ['Program management','p1',['20-person team across 4 workstreams (Work)','25-member Rotaract committee (Achievements)']],
+ ['Launch planning & GTM','p3',['Phase 1 go-live for football season (Work)','Smartsheet launch plans across 2 countries (Work)']],
+ ['Stakeholder management','p2',['Held an ETA through a client escalation (Work)','Aligned 6 stakeholder groups on priorities (Work)']],
+ ['Requirements gathering','p5',['Clarified FTTH and OTT BRDs with Solution Architects (Work)']],
+ ['Risk & issue management','p4',['P1–P4 incident tracking (Work)','Incidents: weekly → once in 2 months (Work)']],
+ ['Scope management','p6',['12+ month scope split into 2 phases (Work)','Change requests tested against contract scope (Work)']],
+ ['Process improvement','p1',['Incident updates: 4–5 hour gaps → hourly (Work)']],
+ ['Commercial instinct','p3',['Cashback offer adopted by the client (Work)','₹1.2L team revenue for BASIK (Projects)']]
 ];
-const WHEEL=[['Best VP','Ranked first of 250+ across Woxsen’s clubs, as Vice President of the Rotaract Club.'],['State champ','State-level tennis champion in the U-12 and U-14 categories, Hyderabad.'],['Dean’s List','BBA in Data Science & AI at Woxsen University, CGPA 3.44.'],['GRE 318','Out of 340.'],['Runner-up','Mixed doubles at the inter-frat pickleball tournament, Masters’ Union.'],['10K','Finished the 10K at the Hyderabad Marathon.']];
+const WHEEL=[['Best VP','#1 of 250+ across Woxsen’s clubs, as Rotaract Vice President.'],['State champ','State tennis champion, U-12 and U-14, Hyderabad.'],['Dean’s List','Woxsen University, CGPA 3.44.'],['GRE 318','Out of 340.'],['Finalist','Mixed doubles, inter-frat pickleball, Masters’ Union.'],['10K','Hyderabad Marathon finisher.']];
 const IMG=f=>(window.IMGS&&IMGS[f])||('img/'+f+'.jpg');
 const TPH=[['us_goldengate','Golden Gate Bridge, San Francisco','USA',-3],['us_antelope','Antelope Canyon, Arizona','USA',3],['us_horseshoe','Horseshoe Bend, Arizona','USA',-2],['us_vegas','The Las Vegas Strip','USA',4],['us_wing','Snow-capped mountains from the window seat','USA',-4],['amsterdam','Amsterdam, thumbs up','Netherlands',-3],['hague','The Hague, by the Binnenhof','Netherlands',3,1],['markthal','Markthal, Rotterdam','Netherlands',-2],['dutchstreet','A Dutch sunset','Netherlands',4],['singapore','Supertrees at Gardens by the Bay','Singapore',-3],['in_house','Yellow walls and a tiled roof','India',3],['in_trail','A monsoon trail','India',-4],['in_tiles','A Portuguese-style tile mural','India',2]];
 const STAMPS=[['Goa','India','GOA','#FBD5C6'],['Kerala','India','KL','#CDEBDB'],['United States','North America','USA','#D4E2FA'],['Spain','Europe','ESP','#FAEFC0'],['Netherlands','Europe','NLD','#FBD5C6'],['Switzerland','Europe','CHE','#F6B9C8'],['France','Europe','FRA','#CDB8F5'],['Singapore','Asia','SGP','#CDEBDB']];
-const JOURNEY=[['Source','We picked bottles, mugs and lunch boxes from a wholesaler and built a brand around them: BASIK.'],['Build','My team and I built a live Shopify store using Claude, from the design and product pages to checkout.'],['Connect','We hooked up a payment gateway, Shiprocket and marketing tools so orders could flow end to end.'],['Pack & ship','I handled packaging and Shiprocket processing for customer orders.'],['Sell','At our campus stall I pulled people in and sold face to face. My first time selling in person, and I enjoyed it.'],['₹1.34L','Team revenue in three months.']];
+const JOURNEY=[['Source','Bottles, mugs and lunch boxes, branded as BASIK.'],['Build','Live Shopify store built with Claude: site, product pages, checkout.'],['Connect','Payment gateway, Shiprocket and marketing apps.'],['Pack & ship','I owned packaging and order shipping.'],['Sell','I ran sales at our campus stall.'],['₹1.2L','Team revenue in 2 months.']];
 
 const CH={
- report:{photos:[['graduation','Graduation day at Woxsen',-3],['cohort','My Masters’ Union cohort',2,1]],tag:'College & school · 2018 → now',t:'The path I was handed',note:'For a long time I studied what I thought I had to, or what was picked for me. I still gave it everything.',
+ report:{cover:['graduation','Graduation day at Woxsen',-3],photos:[['cohort','My Masters’ Union cohort',2,1]],glance:[['3.44','CGPA · Dean’s List'],['318','GRE'],['3','Coursera certificates'],['’27','Masters’ Union batch']],tag:'College · 2018 → now',t:'The path I was handed',note:'Chosen for me at first. I still gave it everything.',
   html:()=>`<div class="block"><h4>The report</h4>
    ${[['CGPA, Woxsen','3.44 / 4',86],['GRE','318 / 340',72.5],['IBDP Class XII','71%',71],['IGCSE Class X','77%',77]].map(([a,b,w])=>`<div class="meter"><div class="mt"><span>${a}</span><b>${b}</b></div><div class="bar"><i data-w="${w}"></i></div></div>`).join('')}</div>
    <div class="tl">
-    <article><span class="when">2026 → now</span><div><h5>Masters’ Union, Gurgaon</h5><p>PGP in Technology &amp; Business Management, Class of 2027. My first time studying by choice rather than by default (the boarding pass has that story).</p></div></article>
-    <article><span class="when">2018 → 2019</span><div><h5>DRS International School</h5><p>IBDP and IGCSE in Hyderabad. Deputy Sports Captain and Community Service Captain.</p></div></article>
-    <article><span class="when">2021 → 2024</span><div><h5>Woxsen University</h5><p>BBA in Data Science &amp; AI, Dean’s List. Rotaract, debate and sports analytics on the side (see the rosette and the tennis ball).</p></div></article>
-    <article><span class="when">Research</span><div><h5>GenAI and the workforce</h5><p>Mixed-method research on how enterprises adopt generative AI, using surveys and a literature review, ending in recommendations for responsible adoption and workforce planning.</p></div></article>
-    <article><span class="when">2023</span><div><h5>Certifications</h5><p>Google Project Management, Foundations of Business Strategy, and Excel for Data Analytics, all on Coursera.</p></div></article>
+    <article><span class="when">2026 → now</span><div><h5>Masters’ Union</h5><p>PGP, Technology &amp; Business Management · Gurgaon</p></div></article>
+    <article><span class="when">2021 → 2024</span><div><h5>Woxsen University</h5><p>BBA, Data Science &amp; AI · CGPA 3.44 · Dean’s List</p></div></article>
+    <article><span class="when">2018 → 2019</span><div><h5>DRS International School</h5><p>IBDP 71% · IGCSE 77% · Deputy Sports Captain · Community Service Captain</p></div></article>
+    <article><span class="when">2023 → 2024</span><div><h5>Certifications</h5><p>Google Project Management · Foundations of Business Strategy · Excel for Data Analytics (Coursera)</p></div></article>
    </div>`,
   init:r=>setTimeout(()=>$$('.bar i',r).forEach(i=>i.style.width=i.dataset.w+'%'),250)},
- id:{photos:[['evergent','At Evergent, ID card and all',3]],tag:'Evergent · Jan 2024 → Apr 2026',t:'Two months to my own client',note:'I was hired to shadow. Two months later, I was the person my Venezuelan client called.',
-  html:()=>`<div class="facts"><div class="fact"><b>3 titles</b><span>Management Trainee → Jr. BA → Business Analyst</span></div><div class="fact"><b>2 clients</b><span>International Media &amp; Entertainment, in Venezuela and Uruguay</span></div><div class="fact"><b>20 people</b><span>Coordinated across Dev, QA, BI and Support</span></div><div class="fact"><b>4 streams</b><span>DTH, FTTH and OTT, plus a Uruguay OTT project</span></div></div>
+ id:{cover:['evergent','At Evergent, ID card and all',3],glance:[['2 mo','trainee → account owner'],['20','people coordinated'],['1 in 2 mo','incidents, down from weekly'],['Hourly','client updates']],tag:'Evergent · Jan 2024 → Apr 2026',t:'Two months to my own client',note:'Hired to shadow. Two months later, I owned the account.',
+  html:()=>`<div class="facts"><div class="fact"><b>PM · BA</b><span>Program Manager – Business Analyst</span></div><div class="fact"><b>2 clients</b><span>OTT, pay-TV and broadband</span></div><div class="fact"><b>20 people</b><span>Dev, QA, BI and Support</span></div><div class="fact"><b>4 streams</b><span>OTT, DTH, FTTH · 2 countries</span></div></div>
    <div class="block story" id="story"></div>
-   <div class="block"><h4>What I worked in</h4><div class="chips">${['Jira','Smartsheet','Excel','Power BI','SQL (basic)','Google Suite','Agile','Waterfall'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,
+   <div class="block"><h4>Tools</h4><div class="chips">${['JIRA','Smartsheet','Excel','SQL (basic)','Agile'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,
   init:r=>{let i=0;const el=$('#story',r);const draw=()=>{const s=STORIES[i];el.innerHTML=`<div class="story-top"><h4>Story ${i+1} of ${STORIES.length}</h4><div class="steps">${STORIES.map((_,j)=>`<button type="button" data-j="${j}" aria-current="${j===i}" aria-label="Story ${j+1}">${j+1}</button>`).join('')}</div></div>
      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h3>${s.t}</h3><span class="metric">${s.m}</span></div>
      <div class="story-parts"><div><h5>The situation</h5>${s.p}</div><div><h5>What I did</h5>${s.d}</div><div><h5>What happened</h5>${s.o}</div></div>
@@ -544,7 +543,7 @@ const CH={
      $$('.steps button',el).forEach(b=>b.onclick=()=>{i=+b.dataset.j;draw();});$('#snext',el).onclick=()=>{i=(i+1)%STORIES.length;draw();};
      if(MOTION)gsap.from($$('.story-parts div',el),{y:16,opacity:0,stagger:.08,duration:.4});};draw();}},
  tracker:{tag:'Case 001 · Incident governance',t:'The tracker that changed the weeks',note:'Nothing clever. Just writing every incident down, every week, until the pattern showed itself.',
-  html:()=>`<p class="body">There was no formal incident tracker, and root causes were written up after the damage. I started logging every customer-impacting incident, reviewed the log weekly with the team, and reported trends to the Account Manager. During incidents, the client went from 4 to 5 hours of silence to an update every hour.</p>
+  html:()=>`<p class="body">No tracker existed. I logged every incident by severity, root cause, owner and impact, and reviewed it weekly with the Account Manager. Incidents fell 10–15% in 3 months, then to once every 2 months.</p>
    <div class="block"><h4>Drag to apply the governance</h4>
     <svg class="inc-chart" id="chart" viewBox="0 0 460 250" role="img" aria-label="Weekly incidents over 26 weeks, before and after the tracker. Illustrative shape of the change."></svg>
     <div class="range"><label for="gov"><span>Before</span><span>After</span></label><input type="range" id="gov" min="0" max="100" value="0"></div>
@@ -557,17 +556,17 @@ const CH={
    for(let i=0;i<n;i++)h+=`<rect class="b" x="${L+i*bw+2}" width="${bw-4}" rx="2" fill="#E88FA6"/>`;
    h+=`<text x="${L}" y="244" font-size="11" font-family="JetBrains Mono,monospace" fill="#6C5F87">WK 1</text><text x="${W}" y="244" text-anchor="end" font-size="11" font-family="JetBrains Mono,monospace" fill="#6C5F87">WK 26</text>`;
    $('#chart',r).innerHTML=h;const bars=$$('.b',r),f=$$('#f4 span',r),inp=$('#gov',r);
-   const set=v=>{const p=v/100;bars.forEach((b,i)=>{const t=Math.min(1,Math.max(0,(p*1.4)-(i/n)*.4));const val=before[i]+(after[i]-before[i])*t;
+   const set=v=>{if(!inp.isConnected)return;const p=v/100;bars.forEach((b,i)=>{const t=Math.min(1,Math.max(0,(p*1.4)-(i/n)*.4));const val=before[i]+(after[i]-before[i])*t;
      b.setAttribute('y',val>0.05?y(val):B-3);b.setAttribute('height',val>0.05?B-y(val):3);b.setAttribute('fill',val<0.05?'#6FC29C':(t>.9?'#8E6FD8':'#E88FA6'));});
      f.forEach((s,i)=>s.classList.toggle('on',p>.1+i*.15));const a=p>.6;$('#r1',r).textContent=a?'1 in 2 mo':'Weekly';$('#r2',r).textContent=a?'Proactive':'Reactive';$('#r3',r).textContent=a?'Hourly':'4–5 hr gaps';};
    inp.oninput=()=>set(+inp.value);set(0);
    if(MOTION){const o={v:0};gsap.to(o,{v:100,duration:2.4,delay:.5,ease:'power2.inOut',onUpdate:()=>{inp.value=o.v;set(o.v);}});}else{inp.value=100;set(100);}}},
- postcard:{tag:'India ⇄ Venezuela',t:'¿Cómo estás?',note:'Every call started in my school Spanish, and usually turned to F1 or tennis before we got to work.',
+ postcard:{tag:'India ⇄ Venezuela',t:'¿Cómo estás?',note:'Team by day. Venezuela by night.',
   html:()=>`<div class="block tz"><svg id="dial" viewBox="0 0 400 400" role="img" aria-label="A 24-hour dial: mornings and afternoons with the team in India, evenings and nights with the client in Venezuela"></svg>
-   <div class="tzp"><div class="tz-panel" data-k="team"><span class="eyebrow">Morning → afternoon · India</span><h5>With my team</h5><p>Developers, QA, BI and Support, plus the Solution Architect and Tech Lead. Tickets in Jira, plans in Smartsheet, and a clear picture of what we could realistically promise.</p></div>
-   <div class="tz-panel" data-k="client"><span class="eyebrow">Evening → night · Venezuela is 9½ hours behind</span><h5>With my client</h5><p>¿Cómo estás?, a few minutes on F1 and tennis, then requirements, priorities and updates.</p></div></div></div>
+   <div class="tzp"><div class="tz-panel" data-k="team"><span class="eyebrow">Morning → afternoon · India</span><h5>With my team</h5><p>Dev, QA, BI, Support, Solution Architect, Tech Lead. Jira and Smartsheet.</p></div>
+   <div class="tz-panel" data-k="client"><span class="eyebrow">Evening → night · Venezuela, 9½ hrs behind</span><h5>With my client</h5><p>¿Cómo estás?, a little F1 and tennis, then priorities and updates.</p></div></div></div>
    <div class="block"><div class="range"><label for="hr"><span>Drag through my day</span><span id="hrl"></span></label><input type="range" id="hr" min="8" max="23.75" step="0.25" value="9"></div></div>
-   <p class="body">The job in between was listening to both sides, then finding the answer that worked for the team and the client.</p>`,
+   <p class="body">The job in between: hear both sides, then find what works for each.</p>`,
   init:r=>{const C=200,Rr=150,ang=h=>(h/24)*360-90,pt=(h,rr)=>{const a=ang(h)*Math.PI/180;return[C+rr*Math.cos(a),C+rr*Math.sin(a)]};
    const arc=(h0,h1,rr)=>{const[a,b]=pt(h0,rr),[c,d]=pt(h1,rr);return`M${a} ${b} A${rr} ${rr} 0 ${(h1-h0)>12?1:0} 1 ${c} ${d}`};
    let h=`<circle cx="${C}" cy="${C}" r="178" fill="#F6F1FE"/><path d="${arc(9,17,Rr)}" stroke="#8E6FD8" stroke-width="26" fill="none" stroke-linecap="round"/><path d="${arc(18,23.9,Rr)}" stroke="#2A1E3F" stroke-width="26" fill="none" stroke-linecap="round"/>`;
@@ -576,34 +575,33 @@ const CH={
    h+=`<g id="hand"><line x1="${C}" y1="${C}" x2="${C}" y2="${C-140}" stroke="#E88FA6" stroke-width="4" stroke-linecap="round"/><circle cx="${C}" cy="${C-140}" r="9" fill="#E88FA6"/></g><circle cx="${C}" cy="${C}" r="7" fill="#2A1E3F"/>`;
    h+=`<text id="tIST" x="${C}" y="${C+44}" text-anchor="middle" font-size="40" font-weight="900" font-family="Big Shoulders Display,Impact,sans-serif" fill="#2A1E3F">09:00</text><text id="tVE" x="${C}" y="${C+66}" text-anchor="middle" font-size="12" font-family="JetBrains Mono,monospace" fill="#6C5F87"></text>`;
    $('#dial',r).innerHTML=h;const fmt=x=>{x=((x%24)+24)%24;const hh=Math.floor(x),mm=Math.round((x-hh)*60/15)*15%60;return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
-   const inp=$('#hr',r);const set=hr=>{$('#hand',r).setAttribute('transform',`rotate(${hr/24*360} ${C} ${C})`);$('#tIST',r).textContent=fmt(hr)+' IST';$('#tVE',r).textContent=fmt(hr-9.5)+' IN VENEZUELA';$('#hrl',r).textContent=hr<17.5?'Team time':'Client time';
+   const inp=$('#hr',r);const set=hr=>{if(!inp.isConnected)return;$('#hand',r).setAttribute('transform',`rotate(${hr/24*360} ${C} ${C})`);$('#tIST',r).textContent=fmt(hr)+' IST';$('#tVE',r).textContent=fmt(hr-9.5)+' IN VENEZUELA';$('#hrl',r).textContent=hr<17.5?'Team time':'Client time';
      $$('.tz-panel',r).forEach(p=>p.classList.toggle('on',p.dataset.k===(hr<17.5?'team':'client')));};
    inp.oninput=()=>set(+inp.value);set(9);
    if(MOTION){const o={v:9};gsap.to(o,{v:21,duration:2.6,delay:.5,ease:'power1.inOut',onUpdate:()=>{inp.value=o.v;set(o.v);}});}}},
- rosette:{photos:[['globalvillage','Putting up posters for Woxsen Global Village',-3]],tag:'Achievements & leadership',t:'On the record',note:'Titles, ranks and finish lines, from the tennis court to the Rotaract club.',
-  html:()=>`<div class="facts"><div class="fact"><b>#1 / 250+</b><span>Best Vice President across Woxsen’s clubs</span></div><div class="fact"><b>U-12 · U-14</b><span>State-level tennis champion, Hyderabad</span></div><div class="fact"><b>Dean’s List</b><span>Woxsen University, CGPA 3.44</span></div><div class="fact"><b>318</b><span>GRE score</span></div><div class="fact"><b>Runner-up</b><span>Mixed doubles pickleball, Masters’ Union</span></div><div class="fact"><b>10K</b><span>Hyderabad Marathon finisher</span></div><div class="fact"><b>Cigniti</b><span>Research recognised by the Manager, Artificial Intelligence</span></div></div>
-   <p class="body">The award I’m proudest of came from Rotaract. As Vice President, much of running our 25-member committee fell to me, because the President was often unavailable. I handled operations and people issues, and for our college-wide fundraiser I designed a Wheel of Fortune game, built with help from a carpentry workshop. We sold small items alongside it and raised enough for a cricket kit for a local school.</p>
+ rosette:{cover:['globalvillage','Putting up posters for Woxsen Global Village',-3],glance:[['#1/250+','Best VP'],['U-12 · U-14','state tennis champion'],['10+','debate events run'],['25','member committee led']],tag:'Achievements & leadership',t:'On the record',note:'Titles, ranks and finish lines.',
+  html:()=>`<div class="facts"><div class="fact"><b>#1 / 250+</b><span>Best Vice President, Woxsen clubs</span></div><div class="fact"><b>U-12 · U-14</b><span>State tennis champion</span></div><div class="fact"><b>Dean’s List</b><span>Woxsen · CGPA 3.44</span></div><div class="fact"><b>318</b><span>GRE</span></div><div class="fact"><b>Finalist</b><span>Inter-frat pickleball, MU</span></div><div class="fact"><b>10K</b><span>Hyderabad Marathon</span></div><div class="fact"><b>Cigniti</b><span>Recognised by the Manager, AI</span></div></div>
+   <div class="block"><h4>Rotaract Club · Vice President</h4><ul class="pts"><li>Led a 25-member committee</li><li>Designed a Wheel of Fortune fundraiser, built with a carpentry workshop</li><li>Funded a cricket kit for a local school</li><li>Best Vice President across Woxsen clubs, #1 of 250+</li></ul></div>
    <div class="block"><h4>Spin it yourself</h4><div class="wheel-wrap"><div class="wheel"><svg id="wsvg" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
    <div style="display:grid;gap:12px;justify-items:start;width:100%"><div class="wheel-out" id="wout" aria-live="polite"><b>Ready?</b><span>Spin to land on one of my achievements.</span></div><button type="button" class="btn lilac" id="spin"><span>Spin the wheel</span></button></div></div></div>
-   <div class="block"><h4>Leadership</h4><p style="margin:0">As Senior Executive of the Debate Club, I helped run 10+ inter-college debate events, from coordinating speakers and judges to emceeing.</p></div>`,
+   <div class="block"><h4>Debate Club · Senior Executive</h4><ul class="pts"><li>Delivered 10+ inter-college debate events</li><li>Coordinated speakers, judges and participants; emceed</li></ul></div>`,
   init:r=>{const cols=['#CDB8F5','#FBD5C6','#CDEBDB','#FAEFC0','#D4E2FA','#F6B9C8'],n=WHEEL.length;let h='';
    for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2;h+=`<path d="M100 100 L${100+96*Math.cos(a0)} ${100+96*Math.sin(a0)} A96 96 0 0 1 ${100+96*Math.cos(a1)} ${100+96*Math.sin(a1)} Z" fill="${cols[i]}" stroke="#2A1E3F" stroke-width="1.5"/>`;
      const am=(a0+a1)/2;h+=`<text x="${100+60*Math.cos(am)}" y="${100+60*Math.sin(am)}" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="middle" font-family="Big Shoulders Display,Impact,sans-serif" fill="#2A1E3F" transform="rotate(${am*180/Math.PI+90} ${100+60*Math.cos(am)} ${100+60*Math.sin(am)})">${String(i+1)}</text>`;}
    h+=`<circle cx="100" cy="100" r="14" fill="#C7A15C" stroke="#2A1E3F" stroke-width="1.5"/>`;const sv=$('#wsvg',r);sv.innerHTML=h;let rot=0,busy=false;
    $('#spin',r).onclick=()=>{if(busy)return;busy=true;const k=Math.floor(Math.random()*n);const seg=360/n;const target=360-(k*seg+seg/2);rot=rot-(rot%360)+360*5+target;sv.style.transform=`rotate(${rot}deg)`;
      setTimeout(()=>{$('#wout',r).innerHTML=`<b>${k+1} · ${WHEEL[k][0]}</b><span>${WHEEL[k][1]}</span>`;busy=false;},reduce?0:3600);};}},
- ball:{photos:[['marathon','Hyderabad Marathon 10K, medals and all',-4]],tag:'Sports',t:'Always playing something',note:'Tennis first, then pickleball and padel, and now running too. And I watch F1 and the Slams like an analyst.',
+ ball:{cover:['marathon','Hyderabad Marathon 10K, medals and all',-4],glance:[['10+ yrs','competitive tennis'],['2','state titles'],['Finalist','pickleball'],['10K','finished']],tag:'Sports',t:'Always playing something',note:'Tennis, pickleball, padel, and now running.',
   html:()=>`<div class="tl">
-    <article><span class="when">Tennis</span><div><h5>State champion, U-12 and U-14</h5><p>Ten-plus years of competitive tennis in Hyderabad, and two state-level titles. Also Deputy Sports Captain at school.</p></div></article>
-    <article><span class="when">Pickleball</span><div><h5>Runner-up, mixed doubles</h5><p>At the inter-frat pickleball tournament at Masters’ Union. These days I play pickleball, padel and tennis whenever I can.</p></div></article>
-    <article><span class="when">Running</span><div><h5>10K finisher</h5><p>I ran the 10K at the Hyderabad Marathon, and came home with a medal.</p></div></article>
-    <article><span class="when">Watching</span><div><h5>Sport, by the numbers</h5><p>Data-driven Grand Slam strategy articles for Woxsen’s sports analytics centre, and a lot of F1.</p></div></article>
+    <article><span class="when">Tennis</span><div><h5>State champion, U-12 &amp; U-14</h5><p>10+ years competitive · Deputy Sports Captain at school</p></div></article>
+    <article><span class="when">Pickleball</span><div><h5>Finalist, mixed doubles</h5><p>Inter-frat tournament, Masters’ Union</p></div></article>
+    <article><span class="when">Running</span><div><h5>10K finisher</h5><p>Hyderabad Marathon</p></div></article>
+    <article><span class="when">Analytics</span><div><h5>Grand Slam strategy writer</h5><p>Data-driven articles, Woxsen sports analytics centre</p></div></article>
    </div>
-   <div class="block"><h4>Keep a rally going</h4><div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><button type="button" class="obj o-ball" id="rallyball" aria-label="Hit the ball" style="--r:0deg;filter:none"><span class="ball"></span></button><div><b id="rally" style="font:900 48px/1 var(--f-giant)">0</b><p style="margin:4px 0 0">shots. Tap the ball.</p></div></div></div>
-   <p class="body">Sport also gave me common ground at work. F1 and tennis were what my Venezuelan client and I talked about before our calls.</p>`,
+   <div class="block"><h4>Keep a rally going</h4><div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><button type="button" class="obj o-ball" id="rallyball" aria-label="Hit the ball" style="--r:0deg;filter:none"><span class="ball"></span></button><div><b id="rally" style="font:900 48px/1 var(--f-giant)">0</b><p style="margin:4px 0 0">shots. Tap the ball.</p></div></div></div>`,
   init:r=>{let c=0;const b=$('#rallyball',r),l=$('#rally',r);b.onclick=()=>{c++;l.textContent=c;const s=$('.ball',b);s.classList.remove('bounce');void s.offsetWidth;s.classList.add('bounce');};}},
- travel:{tag:'Travel · 8 places so far',t:'Places I’ve collected',note:'I collect places the way I collect keepsakes. Here are the stamps so far.',
-  html:()=>`<div class="facts"><div class="fact"><b>8</b><span>Places, from Goa to Singapore</span></div><div class="fact"><b>7</b><span>Countries, counting home</span></div><div class="fact"><b>3</b><span>Continents: Asia, Europe and North America</span></div></div>
+ travel:{cover:['amsterdam','Amsterdam, thumbs up',-3],glance:[['8','places'],['7','countries'],['3','continents']],tag:'Travel · 8 places so far',t:'Places I’ve collected',note:'Stamps so far. Tap one.',
+  html:()=>`
    <div class="block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h4>Stamp my passport</h4><span class="eyebrow" id="stc">0 of 8 stamped</span></div>
    <div class="passbook" id="pb">${STAMPS.map((x,i)=>`<button type="button" class="stampb${i%2?' round':''}" data-i="${i}" style="--c:${x[3]};--r:${[-8,6,-4,10,-12,5,-6,9][i]}deg" aria-pressed="false" aria-label="Stamp ${x[0]}"><b>${x[2]}</b><span>${x[0]}</span></button>`).join('')}</div>
    <div><button type="button" class="ghost" id="stall">Stamp them all</button></div></div>
@@ -615,35 +613,34 @@ const CH={
    $$('.tfb',r).forEach(b=>b.onclick=()=>filt(b.dataset.g));
    const SG={GOA:'India',KL:'India',USA:'USA',NLD:'Netherlands',SGP:'Singapore'};
    bs.forEach(b=>b.onclick=()=>{stamp(b);const g=SG[STAMPS[+b.dataset.i][2]];if(g)filt(g);});$('#stall',r).onclick=()=>bs.forEach((b,i)=>setTimeout(()=>stamp(b),reduce?0:i*160));}},
- label:{tag:'Projects · Masters’ Union, Jul → Sep 2026',t:'BASIK Store',note:'Three months, a team, a Shopify store built with Claude, and a stall where I learnt to sell.',
+ label:{glance:[['₹1.2L','team revenue · 2 months'],['Shopify','store built with Claude'],['Stall','sales I owned'],['1','research project']],tag:'Projects',t:'BASIK Store',note:'A D2C brand, built and sold in 2 months.',
   html:()=>`<div class="block journey"><h4>Follow the parcel</h4><div class="track"><span class="ln"></span><span class="fill" id="jfill"></span><span class="parcel" id="parcel"></span></div>
    <div class="jsteps" id="jsteps">${JOURNEY.map((j,i)=>`<button type="button" data-i="${i}">${j[0]}</button>`).join('')}</div>
    <div class="jcard" id="jcard" aria-live="polite"></div><div><button type="button" class="ghost" id="jnext">Next step →</button></div></div>
-   <div class="facts"><div class="fact"><b>₹1.34L</b><span>Team revenue in three months</span></div><div class="fact"><b>D2C</b><span>Bottles, mugs and lunch boxes</span></div><div class="fact"><b>Online + stall</b><span>Shopify store and a physical campus stall</span></div></div>`,
+   <h3 class="subh">Research: GenAI adoption</h3><div class="block"><h4>Generative AI adoption &amp; workforce impact</h4><ul class="pts"><li>Mixed-method study: surveys + literature review</li><li>Recommendations for responsible AI adoption and workforce transformation</li></ul></div>`,
   init:r=>{let i=0;const N=JOURNEY.length;const set=k=>{i=k;const pc=(k/(N-1));$('#parcel',r).style.left=`calc(14px + (100% - 28px) * ${pc})`;$('#jfill',r).style.width=`calc((100% - 28px) * ${pc})`;
    $$('#jsteps button',r).forEach((b,j)=>b.setAttribute('aria-current',j===k));$('#jcard',r).innerHTML=`<h5>${JOURNEY[k][0]}</h5><p>${JOURNEY[k][1]}</p>`;$('#jnext',r).textContent=k<N-1?'Next step →':'Start again';};
    $$('#jsteps button',r).forEach(b=>b.onclick=()=>set(+b.dataset.i));$('#jnext',r).onclick=()=>set((i+1)%N);set(0);}},
- pass:{photos:[['sushi','Trying new things',4]],tag:'My story',t:'Choosing on purpose',note:'I left a job that was going well to find out what I actually like doing. MU felt like a safe space to do that.',
+ pass:{cover:['sushi','Trying new things',4],glance:[['HYD → GGN','first move away'],['2+ yrs','work before MU'],['Open','to what’s next']],tag:'My story',t:'Choosing on purpose',note:'I left a job that was going well to find out what I actually enjoy.',
   html:()=>`<div class="block"><div class="route"><span>HYD<small>Home, all my life</small></span><span class="seg"></span><span>DEL</span><span class="seg"></span><span>GGN<small>Masters’ Union</small></span></div></div>
-   <p class="body">For most of my life, the subjects I studied and the work I did were picked for me, or picked because I thought I had to. I got good at them anyway. Masters’ Union is where I start choosing on purpose. I’m figuring myself out, and I see that as a strength: it keeps me flexible and ready to take on whatever comes next.</p>
-   <div class="facts"><div class="fact"><b>New city</b><span>My first time living outside Hyderabad. Classmates from every part of India have widened how I see things.</span></div><div class="fact"><b>AI agents</b><span>Building websites with AI, and learning how quickly the world is changing as AI becomes so accessible.</span></div><div class="fact"><b>Selling</b><span>Running a physical stall for BASIK taught me sales, not just Shopify.</span></div></div>`},
- pins:{tag:'Skills · each one has proof',t:'Pinned skills',note:'Every pin here was earned somewhere in this box. Tap one to see where.',
+   <p class="body">My subjects and first job were chosen for me. I did well anyway. Masters’ Union is where I choose on purpose, and staying open keeps me ready for any challenge.</p>
+   <div class="facts"><div class="fact"><b>New city</b><span>First time living outside Hyderabad</span></div><div class="fact"><b>AI agents</b><span>Building with AI, watching how fast it’s changing</span></div><div class="fact"><b>Selling</b><span>Learnt sales at a real stall</span></div></div>`},
+ pins:{glance:[['8','core skills'],['9','tools'],['Every one','backed by a story here']],tag:'Skills',t:'Pinned skills',note:'Tap a pin to see where I earned it.',
   html:()=>`<div class="pingrid" id="pg">${SKILLS.map((s,i)=>`<button type="button" class="pinb ${s[1]}" data-i="${i}" aria-pressed="false">${s[0]}</button>`).join('')}</div>
    <div class="proof" id="proof" aria-live="polite"></div>
-   <div class="block"><h4>Tools</h4><div class="chips">${['Jira','Smartsheet','Excel (intermediate)','Power BI','SQL (basic)','Google Suite','Shopify','Shiprocket','Claude','Agile','Waterfall'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,
+   <div class="block"><h4>Tools</h4><div class="chips">${['JIRA','Smartsheet','Excel','SQL (basic)','Data analysis','A/B testing','Shopify','Shiprocket','GenAI tools'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,
   init:r=>{const show=i=>{$$('.pinb',r).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const s=SKILLS[i];$('#proof',r).innerHTML=`<h5>${s[0]}</h5><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul>`;};
    $$('.pinb',r).forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);}},
- recipe:{photos:[['anniversary','An anniversary cake and cupcakes',-3],['dollcake','A doll cake',4],['cupcakes','Strawberry and blueberry cupcakes',-2],['redvelvet','Red velvet, cakesicles and white chocolate hearts',3],['dripcake','Chocolate drip cake',-4],['brownies','Brownies and chocolate-dipped strawberries',2]],tag:'In the kitchen',t:'Baking for my people',note:'I used to take custom orders. Now I bake for my brother and his wife, and for family events.',
-  html:()=>`<div class="block" style="background:var(--cream)"><h4>Recipe card</h4><p class="hand" style="font-size:28px;margin:0;line-height:1.2">Then: custom orders.<br>Now: my brother and his wife, and every family event.<br>Always: something baked to share.</p></div>`},
- notebook:{tag:'Writing · 5 min read',t:'The incident nobody saw coming was always visible somewhere',note:'Something I wrote about the work I like best.',
+ recipe:{cover:['anniversary','An anniversary cake and cupcakes',-3],photos:[['dollcake','A doll cake',4],['cupcakes','Strawberry and blueberry cupcakes',-2],['redvelvet','Red velvet, cakesicles and white chocolate hearts',3],['dripcake','Chocolate drip cake',-4],['brownies','Brownies and chocolate-dipped strawberries',2]],glance:[['Cakes','birthdays & anniversaries'],['Cupcakes','berry-topped'],['Brownies','with dipped strawberries']],tag:'Baking',t:'Baking for my people',note:'Custom orders once. Family bakes now.',
+  html:()=>`<div class="block" style="background:var(--cream)"><p class="hand" style="font-size:26px;margin:0;line-height:1.2">Then: custom orders.<br>Now: my brother, his wife, and every family event.</p></div>`},
+ notebook:{glance:[['2 min','read'],['1 idea','make the work visible']],tag:'Writing · 2 min read',t:'The incident nobody saw coming was always visible somewhere',note:'Something I wrote about the work I like best.',
   html:()=>`<div class="essay">
-   <p>For most of my first year managing delivery for two international Media &amp; Entertainment clients, incidents felt like weather. They arrived, we responded, we moved on, and the next one arrived a few days later. Weather is unpredictable by nature. Our incidents were not.</p>
-   <p>The turning point was small and unglamorous. I started tracking every incident against four fields: severity, ownership, root cause and impact. It was closer to bookkeeping than strategy. But bookkeeping, done consistently, turns scattered events into a record you can read.</p>
-   <p>Within a few weekly reviews, the record started talking back. The same root cause kept showing up under different symptoms. The same handoff between two teams kept producing the same kind of delay. What had looked like a string of unrelated fires was a small number of structural gaps repeating themselves.</p>
-   <blockquote>A team firefighting every week believes it is unlucky. It usually isn’t.</blockquote>
-   <p>The same logic showed up when a vague requirements document threatened a launch. Ambiguous requirements feel unpredictable until someone sorts them by what the business actually needs versus what has simply piled up. Break the ambiguity into pieces, prioritise against the real date, and push back on anything that doesn’t serve it.</p>
-   <p>That is the kind of work I want more of. Program and project roles get framed as coordination jobs, but coordination without visibility is just noise. The part I enjoy is the quieter work underneath it: the tracking, the reviews and the structures that let a team stop guessing and start seeing.</p></div>`},
- envelope:{photos:[['headshot','Looking forward to hearing from you',-3]],tag:'Contact',t:'Let’s talk.',note:'Hiring, building something, or just want to talk F1? I’d like to hear from you.',
+   <p>On my first accounts, incidents felt like weather: they arrived, we reacted, the next one came. But they weren’t random.</p>
+   <p>I started logging each one by severity, owner, root cause and impact. Within a few weekly reviews, the same root causes and handoffs kept showing up.</p>
+   <blockquote>A team firefighting every week thinks it’s unlucky. It usually isn’t.</blockquote>
+   <p>Vague requirements work the same way. Sort them by what the business needs, prioritise against the real date, and push back on the rest.</p>
+   <p>That’s the work I want more of: the tracking and reviews that let a team stop guessing and start seeing.</p></div>`},
+ envelope:{cover:['headshot','Looking forward to hearing from you',-3],glance:[['Gurgaon','based now'],['Program · project','and client-facing roles']],tag:'Contact',t:'Let’s talk.',note:'Hiring, building something, or want to talk F1?',
   html:()=>`<div class="emails">
     <div class="email"><span class="eyebrow">Masters’ Union</span><span class="addr">sahithi.paramatmuni2027@mastersunion.org</span><button type="button" class="copy">Copy</button></div>
     <div class="email"><span class="eyebrow">Personal</span><span class="addr">sparamatmuni@gmail.com</span><button type="button" class="copy">Copy</button></div></div>
@@ -655,11 +652,11 @@ const CH={
 
 /* merge the three work keepsakes into one */
 {const _id=CH.id,_tr=CH.tracker,_pc=CH.postcard;
- CH.id={photos:_id.photos,tag:'Work · Evergent and Cigniti',t:'Two months to my own client',note:_id.note,
+ CH.id={cover:_id.cover,glance:_id.glance,photos:_id.photos,tag:'Work · Evergent and Cigniti',t:'Two months to my own client',note:_id.note,
   html:()=>_id.html()
    +`<h3 class="subh">The tracker that changed the weeks</h3>`+_tr.html()
-   +`<h3 class="subh">One day, two time zones</h3><p class="note" style="font-size:22px">${_pc.note}</p>`+_pc.html()
-   +`<h3 class="subh">Before that: Cigniti</h3><div class="block"><h4>Project Intern · Jun → Jul 2023 · Hyderabad</h4><p style="margin:0">Researched causal inference and A/B testing methods for enterprise decision-making. My documented findings were recognised by the Manager, Artificial Intelligence.</p></div>`,
+   +`<h3 class="subh">One day, two time zones</h3>`+_pc.html()
+   +`<h3 class="subh">Before that: Cigniti</h3><div class="block"><h4>Project Intern · Jun → Jul 2023</h4><ul class="pts"><li>Researched causal inference and A/B testing frameworks</li><li>Findings recognised by the Manager, Artificial Intelligence</li></ul></div>`,
   init:r=>{_id.init(r);_tr.init(r);_pc.init(r);}};
  delete CH.tracker;delete CH.postcard;}
 
@@ -707,11 +704,12 @@ function openChap(k){const c=CH[k];if(!c)return;const src=$(`#spread .obj[data-k
  const clone=src.cloneNode(true);clone.removeAttribute('style');clone.removeAttribute('id');clone.classList.remove('seen');clone.setAttribute('tabindex','-1');clone.setAttribute('aria-hidden','true');
  $$('[id]',clone).forEach(e=>e.removeAttribute('id'));
  const idx=ORDER.indexOf(k),next=ORDER[(idx+1)%ORDER.length],nextName=$(`#spread .obj[data-k="${next}"]`).getAttribute('aria-label').split(':')[0];
- $('#chapin').innerHTML=`<div class="chap-obj"><span class="idx">Keepsake ${String(idx+1).padStart(2,'0')} / 11</span></div>
+ const ph=[...(c.cover?[[c.cover[0],c.cover[1],c.cover[2],0,'m-only']]:[]),...(c.photos||[])];
+ $('#chapin').innerHTML=`<div class="chap-obj"><span class="idx">Keepsake ${String(idx+1).padStart(2,'0')} / 11</span><div class="obj-slot"></div>${c.glance?`<div class="glance"><span class="hand gl-h">At a glance</span><ul>${c.glance.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`:''}${c.cover?`<figure class="pol side-pol" style="--r:${c.cover[2]}deg"><img src="${IMG(c.cover[0])}" alt="${c.cover[1]}"><figcaption>${c.cover[1]}</figcaption></figure>`:''}</div>
   <div class="chap-txt"><div class="chap-top"><p class="eyebrow">${c.tag}</p><button class="x" type="button" aria-label="Put it back in the box">×</button></div>
-   <h2 id="chap-t">${c.t}</h2><p class="note">“${c.note}”</p>${c.html()}${c.photos?`<div class="photos">${c.photos.map(([f,cap,r,w])=>`<figure class="pol${w?' wide':''}" style="--r:${r}deg"><img src="${IMG(f)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}
+   <h2 id="chap-t">${c.t}</h2><p class="note">“${c.note}”</p>${c.html()}${ph.length?`<div class="photos">${ph.map(([f,cap,r,w,cls])=>`<figure class="pol${w?' wide':''}${cls?' '+cls:''}" style="--r:${r}deg"><img src="${IMG(f)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}
    <div class="chap-nav"><button class="btn" type="button" id="cback"><span>Put it back</span></button><button class="btn lilac" type="button" id="cnext"><span>Next: ${nextName} →</span></button></div></div>`;
- $('.chap-obj',$('#chapin')).appendChild(clone);
+ $('.obj-slot',$('#chapin')).appendChild(clone);
  const w=$('#chap');w.hidden=false;document.body.style.overflow='hidden';$('.chap-txt').scrollTop=0;
  if(MOTION){gsap.fromTo('#chapin',{y:80,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.6,ease:'expo.out'});gsap.fromTo(w,{opacity:0},{opacity:1,duration:.3});gsap.fromTo(clone,{rotation:-25,scale:.5},{rotation:0,scale:1,duration:.9,ease:'back.out(1.5)'});
    gsap.from($$('.chap-txt > *:not(.chap-top)'),{y:24,opacity:0,stagger:.05,duration:.5,delay:.15,ease:'power2.out'});}

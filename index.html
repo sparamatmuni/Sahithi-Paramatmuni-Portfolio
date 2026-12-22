@@ -86,6 +86,11 @@ html.closed .nav,html.closed .progress{opacity:0;pointer-events:none}
 .gtag{position:absolute;right:-4%;top:-12%;z-index:7;transform:rotate(9deg);transform-origin:0 0;background:var(--cream);color:var(--plum);padding:8px 14px 8px 22px;border-radius:4px 10px 10px 4px;font:700 clamp(17px,2.4vw,22px)/1 var(--f-hand);box-shadow:0 6px 14px -6px rgba(42,30,63,.35);white-space:nowrap}
 .gtag::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--lilac-50);box-shadow:inset 0 0 0 1.5px var(--muted)}
 .open-cta{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cue-txt{font:700 clamp(22px,2.6vw,28px)/1 var(--f-hand);color:var(--lilac-deep)}
+.chev{width:26px;height:38px;border:2px solid var(--plum);border-radius:14px;position:relative}
+.chev::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--plum)}
+@media (prefers-reduced-motion:no-preference){.chev::after{animation:wheel 1.6s ease-in-out infinite}}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 .btn.lilac{background:var(--plum);color:var(--lilac-50);border-color:var(--plum)}
 .skip{background:none;border:0;color:var(--muted);font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
@@ -102,8 +107,9 @@ html:not(.closed) .box-stage{display:none}
 .obj:hover{scale:1.05;filter:drop-shadow(0 22px 24px rgba(42,30,63,.24))}
 .obj:focus-visible{outline:2px solid var(--lilac-deep);outline-offset:6px;border-radius:8px}
 .obj.dragging{cursor:grabbing;z-index:20;filter:drop-shadow(0 30px 30px rgba(42,30,63,.3))}
-.obj .peek{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font:700 18px var(--f-hand);color:var(--plum);white-space:nowrap;opacity:0;transition:opacity .25s}
-.obj:hover .peek,.obj:focus-visible .peek{opacity:1}
+.obj .peek{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);rotate:calc(var(--r,0deg) * -1);font:600 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--plum);background:var(--lilac-50);border:1.5px solid var(--plum);padding:4px 10px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.obj:hover .peek,.obj:focus-visible .peek{background:var(--plum);color:var(--lilac-50)}
+.spread{padding-bottom:36px}
 .hand{font-family:var(--f-hand);font-weight:700;line-height:1.05}
 .mono-s{font:600 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;opacity:.65}
 .barcode{height:24px;background:repeating-linear-gradient(90deg,var(--plum) 0 2px,transparent 2px 4px,var(--plum) 4px 5px,transparent 5px 8px,var(--plum) 8px 11px,transparent 11px 12px);opacity:.8}
@@ -221,13 +227,15 @@ html:not(.closed) .box-stage{display:none}
 .chap-txt p.body{margin:0;max-width:62ch;font-size:17px}
 .block{background:#fff;border-radius:24px;padding:clamp(18px,2.6vw,28px);display:grid;gap:14px;min-width:0}
 .block h4{margin:0;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .fact{border-radius:18px;padding:14px 16px;background:var(--lilac-100)}
 .fact:nth-child(4n+2){background:var(--peach)}.fact:nth-child(4n+3){background:var(--mint)}.fact:nth-child(4n){background:var(--butter)}
-.fact b{display:block;font:900 clamp(30px,3.4vw,44px)/1 var(--f-giant);text-transform:uppercase}
+.fact b{display:block;font:900 clamp(26px,2.8vw,38px)/1 var(--f-giant);text-transform:uppercase;overflow-wrap:anywhere;hyphens:auto}
+.fact{min-width:0}
 .fact span{font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:500 14px var(--f-body);padding:6px 12px;border-radius:999px;background:var(--lilac-100)}
+.subh{font-size:clamp(30px,3.6vw,46px);font-weight:900;margin-top:18px;padding-top:22px;border-top:1.5px dashed var(--line)}
 .chap-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:6px;border-top:1.5px solid var(--line);margin-top:auto}
 .chap-nav .btn{padding:11px 18px;font-size:14px}
 
@@ -375,7 +383,7 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 
 <header class="nav pad">
   <a class="brand" href="#" id="brand"><i></i>Sahithi P.</a>
-  <span class="count"><span id="cnt">0 of 13 opened</span><span class="dots" id="dots"></span></span>
+  <span class="count"><span id="cnt">0 of 11 opened</span><span class="dots" id="dots"></span></span>
   <div class="nav-act"><button type="button" id="navcontact">Contact</button></div>
 </header>
 
@@ -393,77 +401,68 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
         <span class="bow" id="bow"><i></i><i></i><b></b></span>
         <span class="gtag" id="gtag">things I kept · S.P.</span>
       </button>
-      <div class="open-cta"><button type="button" class="btn lilac" id="openbox"><span>Untie the ribbon</span></button></div>
+      <div class="open-cta" id="scrollcue"><span class="cue-txt">Scroll to open</span><span class="chev" aria-hidden="true"></span><button type="button" class="skip" id="openbox">or tap the box</button></div>
     </div>
 
     <div class="table pad">
       <div class="table-head">
-        <div><p class="eyebrow">The memory box · 13 keepsakes</p><h2>Pick something <em>up.</em></h2></div>
+        <div><p class="eyebrow">The memory box · 11 keepsakes</p><h2>Pick something <em>up.</em></h2></div>
         <p>I’ve always kept little things from every part of my life. Each one holds a chapter. Tap one to open it. On a laptop, you can drag them around too.</p>
         <figure class="pol me"><img src="img/headshot.jpg" alt="Sahithi Paramatmuni in a black blazer and striped shirt" width="733" height="1100"><figcaption>hi, I’m Sahithi</figcaption></figure>
       </div>
       <div class="spread" id="spread">
-        <button type="button" class="obj o-report" data-k="report" style="--r:-4deg" aria-label="Report card: the path I was handed">
+        <button type="button" class="obj o-pass" data-k="pass" style="--r:2deg" aria-label="My story: boarding pass">
+          <div class="bp"><div class="bp-main"><span class="mono-s">Boarding pass · one way</span><div class="bp-route"><b>HYD</b><span>→</span><b>DEL</b></div>
+            <div class="bp-meta"><span>Passenger<br><b>Paramatmuni / Sahithi</b></span><span>Final stop<br><b>Gurgaon</b></span></div></div>
+            <div class="bp-stub"><span>Class</span><b>’27</b><span>MU</span></div></div>
+          <span class="peek">My story</span>
+        </button>
+        <button type="button" class="obj o-report" data-k="report" style="--r:-4deg" aria-label="College: report card">
           <div class="rep"><span class="mono-s">DRS · Woxsen · 2018–2024</span><b class="rep-t">Report card</b>
             <div class="rep-row"><span>BBA, Data Science &amp; AI</span><b>3.44</b></div>
             <div class="rep-row"><span>GRE</span><b>318</b></div>
             <div class="rep-row"><span>IBDP Class XII</span><b>71%</b></div>
             <div class="rep-row"><span>IGCSE Class X</span><b>77%</b></div>
             <span class="stamp">Dean’s<br>List</span></div>
-          <span class="peek">the path I was handed</span>
+          <span class="peek">College</span>
         </button>
-        <button type="button" class="obj o-id" data-k="id" style="--r:5deg" aria-label="Office ID card: two months to my own client">
+        <button type="button" class="obj o-id" data-k="id" style="--r:5deg" aria-label="Work: office ID card">
           <span class="lan"></span>
           <div class="idc"><span class="idc-top">Evergent · 2024–2026</span><span class="idc-ph">SP</span><b>Sahithi P.</b><span>Management Trainee → Business Analyst</span><span class="barcode"></span></div>
-          <span class="peek">my first job</span>
+          <span class="peek">Work</span>
         </button>
-        <button type="button" class="obj o-tracker" data-k="tracker" style="--r:-2deg" aria-label="Folded incident log: the tracker that changed the weeks">
-          <div class="trk hand"><span>incident log</span><span>P1 · invoice · owner ✓</span><span>P2 · API · owner ✓</span><span>P3 · deploy · owner ✓</span><span><s>weekly</s> → <span class="hl2">1 in 2 months</span></span></div>
-          <span class="peek">the tracker</span>
-        </button>
-        <button type="button" class="obj o-post" data-k="postcard" style="--r:3deg" aria-label="Postcard from Venezuela: ¿Cómo estás?">
-          <div class="pc"><div class="pc-l hand"><span class="big">¿Cómo estás?</span><span>F1 and tennis first, then the agenda.</span></div>
-            <div class="pc-r"><span class="stampx">VE</span><span class="pmark">IST<br>−9½h</span><span class="ln"></span><span class="ln"></span><span class="ln"></span></div></div>
-          <span class="peek">two time zones</span>
-        </button>
-        <button type="button" class="obj o-ros" data-k="rosette" style="--r:-6deg" aria-label="Rosette: Best Vice President">
+        <button type="button" class="obj o-ros" data-k="rosette" style="--r:-6deg" aria-label="Achievements: rosette">
           <div class="ros"><div class="ros-c"><div><b>Best VP</b><span>#1 / 250+</span></div></div><i class="tail l"></i><i class="tail r"></i></div>
-          <span class="peek">Rotaract</span>
+          <span class="peek">Achievements</span>
         </button>
-        <button type="button" class="obj o-ball" data-k="ball" style="--r:8deg" aria-label="Tennis ball: sports">
+        <button type="button" class="obj o-ball" data-k="ball" style="--r:8deg" aria-label="Sports: tennis ball">
           <span class="ball"></span><span class="tagtie">tennis · pickleball · 10K</span>
-          <span class="peek">sports</span>
+          <span class="peek">Sports</span>
         </button>
-        <button type="button" class="obj o-pp" data-k="travel" style="--r:-4deg" aria-label="Passport: places I’ve collected">
+        <button type="button" class="obj o-pp" data-k="travel" style="--r:-4deg" aria-label="Travel: passport">
           <div class="pp"><span class="pp-st s1">ESP</span><span class="pp-st s2">SGP</span><span class="pp-st s3">USA</span><span class="pp-crest"></span><b>Passport</b><span class="mono-s">S. Paramatmuni · 8 stamps</span></div>
-          <span class="peek">travel</span>
+          <span class="peek">Travel</span>
         </button>
-        <button type="button" class="obj o-label" data-k="label" style="--r:-3deg" aria-label="Shipping label: BASIK Store">
+        <button type="button" class="obj o-label" data-k="label" style="--r:-3deg" aria-label="Projects: BASIK Store shipping label">
           <div class="lbl"><div class="lbl-h"><b>BASIK STORE</b><span>bottles · mugs · lunch boxes</span></div>
             <div class="lbl-b"><span>SHIP VIA</span><b>Shiprocket</b></div><div class="lbl-b"><span>TEAM REVENUE</span><b>₹1.34L</b></div>
             <span class="barcode"></span><span class="fragile">Handle with care</span></div>
-          <span class="peek">our D2C brand</span>
+          <span class="peek">Projects</span>
         </button>
-        <button type="button" class="obj o-pass" data-k="pass" style="--r:2deg" aria-label="Boarding pass Hyderabad to Delhi: choosing on purpose">
-          <div class="bp"><div class="bp-main"><span class="mono-s">Boarding pass · one way</span><div class="bp-route"><b>HYD</b><span>→</span><b>DEL</b></div>
-            <div class="bp-meta"><span>Passenger<br><b>Paramatmuni / Sahithi</b></span><span>Final stop<br><b>Gurgaon</b></span></div></div>
-            <div class="bp-stub"><span>Class</span><b>’27</b><span>MU</span></div></div>
-          <span class="peek">choosing on purpose</span>
-        </button>
-        <button type="button" class="obj o-recipe" data-k="recipe" style="--r:-5deg" aria-label="Recipe card: baking for my people">
+        <button type="button" class="obj o-recipe" data-k="recipe" style="--r:-5deg" aria-label="Baking: recipe card">
           <div class="rc"><span class="mono-s">Recipe card</span><span class="hand big">Bakes for family</span><span class="hand">For: my brother &amp; his wife<br>Serves: everyone at family events</span></div>
-          <span class="peek">the kitchen</span>
-        <button type="button" class="obj o-pins" data-k="pins" style="--r:4deg" aria-label="Pin collection: my skills">
+          <span class="peek">Baking</span>
+        <button type="button" class="obj o-pins" data-k="pins" style="--r:4deg" aria-label="Skills: pin collection">
           <div class="pinboard"><span class="pin p1">Scope</span><span class="pin p2">Risk</span><span class="pin p3">Clients</span><span class="pin p4">AI</span><span class="pin p5">Sales</span><span class="pin p6">Teams</span></div>
-          <span class="peek">pinned skills</span>
+          <span class="peek">Skills</span>
         </button>
-        <button type="button" class="obj o-note" data-k="notebook" style="--r:-3deg" aria-label="Notebook: an essay I wrote">
+        <button type="button" class="obj o-note" data-k="notebook" style="--r:-3deg" aria-label="Writing: notebook">
           <div class="nb"><span class="nb-spiral"></span><div class="nb-page"><span class="mono-s">Notebook · p. 1</span><span class="hand big">the incident nobody saw coming…</span><span class="hand">…was always visible somewhere</span></div></div>
-          <span class="peek">something I wrote</span>
+          <span class="peek">Writing</span>
         </button>
-        <button type="button" class="obj o-env" data-k="envelope" style="--r:6deg" aria-label="Sealed envelope: get in touch">
+        <button type="button" class="obj o-env" data-k="envelope" style="--r:6deg" aria-label="Contact: sealed envelope">
           <div class="env"><span class="env-flap"></span><span class="seal">SP</span><span class="env-to hand">for you</span></div>
-          <span class="peek">open me last</span>
+          <span class="peek">Contact</span>
         </button>
       </div>
       <div class="table-foot"><span>Sahithi Paramatmuni · Gurgaon</span><span>Listening to both sides</span></div>
@@ -481,7 +480,7 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOTION=!reduce && !!window.gsap;
-const ORDER=['report','id','tracker','postcard','rosette','ball','travel','label','pass','pins','recipe','notebook','envelope'];
+const ORDER=['pass','id','report','rosette','pins','label','ball','travel','recipe','notebook','envelope'];
 
 /* ---------- content ---------- */
 const STORIES=[
@@ -507,29 +506,29 @@ const STORIES=[
   o:'The client got the release on their date, with the risks agreed and on record.'}
 ];
 const SKILLS=[
- ['Stakeholder management','p1',['Held a realistic ETA through a client escalation (Office ID)','Hourly updates instead of 4 to 5 hours of silence (Incident log)']],
- ['Client relationships','p3',['A client who wanted me to stay involved (Office ID)','Small talk in Spanish about F1 and tennis (Postcard)']],
- ['Scope & priorities','p2',['A year-long reading cut into two phases (Office ID)','Pushed back when everything was top priority (Office ID)']],
- ['Risk & governance','p5',['Incident log by severity, root cause, owner and impact (Incident log)','Phased deploy with written client sign-off (Office ID)']],
- ['Commercial instinct','p4',['Matched a cashback promotion to client churn (Office ID)','₹1.34L team revenue, online and at our stall (Shipping label)']],
- ['Coordination','p6',['20 people across Dev, QA, BI and Support (Office ID)','A 25-member Rotaract committee (Rosette)']],
- ['Building with AI','p4',['A live Shopify store built with Claude (Shipping label)','Learning how far AI agents can take an idea (Boarding pass)']],
- ['Research & analysis','p1',['GenAI adoption research: surveys plus literature review (Report card)','Causal inference and A/B testing findings at Cigniti (Report card)','Data-driven Grand Slam strategy writing (Tennis ball)']]
+ ['Stakeholder management','p1',['Held a realistic ETA through a client escalation (Work)','Hourly updates instead of 4 to 5 hours of silence (Work)']],
+ ['Client relationships','p3',['A client who wanted me to stay involved (Work)','Small talk in Spanish about F1 and tennis (Work)']],
+ ['Scope & priorities','p2',['A year-long reading cut into two phases (Work)','Pushed back when everything was top priority (Work)']],
+ ['Risk & governance','p5',['Incident log by severity, root cause, owner and impact (Work)','Phased deploy with written client sign-off (Work)']],
+ ['Commercial instinct','p4',['Matched a cashback promotion to client churn (Work)','₹1.34L team revenue, online and at our stall (Projects)']],
+ ['Coordination','p6',['20 people across Dev, QA, BI and Support (Work)','A 25-member Rotaract committee (Achievements)']],
+ ['Building with AI','p4',['A live Shopify store built with Claude (Projects)','Learning how far AI agents can take an idea (My story)']],
+ ['Research & analysis','p1',['GenAI adoption research: surveys plus literature review (College)','Causal inference and A/B testing findings at Cigniti (Work)','Data-driven Grand Slam strategy writing (Sports)']]
 ];
-const WHEEL=[['Best VP','Ranked first of 250+ across Woxsen’s clubs.'],['25 people','The committee I helped run, from operations to people issues.'],['1 cricket kit','What our fundraiser raised for a local school.'],['A carpentry workshop','Who helped me build the Wheel of Fortune game.'],['10+ debates','Inter-college events I helped run as Senior Executive of the Debate Club.'],['Less boring','My goal: make Rotaract stop feeling like boring social service.']];
+const WHEEL=[['Best VP','Ranked first of 250+ across Woxsen’s clubs, as Vice President of the Rotaract Club.'],['State champ','State-level tennis champion in the U-12 and U-14 categories, Hyderabad.'],['Dean’s List','BBA in Data Science & AI at Woxsen University, CGPA 3.44.'],['GRE 318','Out of 340.'],['Runner-up','Mixed doubles at the inter-frat pickleball tournament, Masters’ Union.'],['10K','Finished the 10K at the Hyderabad Marathon.']];
 const IMG=f=>(window.IMGS&&IMGS[f])||('img/'+f+'.jpg');
 const TPH=[['us_goldengate','Golden Gate Bridge, San Francisco','USA',-3],['us_antelope','Antelope Canyon, Arizona','USA',3],['us_horseshoe','Horseshoe Bend, Arizona','USA',-2],['us_vegas','The Las Vegas Strip','USA',4],['us_wing','Snow-capped mountains from the window seat','USA',-4],['amsterdam','Amsterdam, thumbs up','Netherlands',-3],['hague','The Hague, by the Binnenhof','Netherlands',3,1],['markthal','Markthal, Rotterdam','Netherlands',-2],['dutchstreet','A Dutch sunset','Netherlands',4],['singapore','Supertrees at Gardens by the Bay','Singapore',-3],['in_house','Yellow walls and a tiled roof','India',3],['in_trail','A monsoon trail','India',-4],['in_tiles','A Portuguese-style tile mural','India',2]];
 const STAMPS=[['Goa','India','GOA','#FBD5C6'],['Kerala','India','KL','#CDEBDB'],['United States','North America','USA','#D4E2FA'],['Spain','Europe','ESP','#FAEFC0'],['Netherlands','Europe','NLD','#FBD5C6'],['Switzerland','Europe','CHE','#F6B9C8'],['France','Europe','FRA','#CDB8F5'],['Singapore','Asia','SGP','#CDEBDB']];
 const JOURNEY=[['Source','We picked bottles, mugs and lunch boxes from a wholesaler and built a brand around them: BASIK.'],['Build','My team and I built a live Shopify store using Claude, from the design and product pages to checkout.'],['Connect','We hooked up a payment gateway, Shiprocket and marketing tools so orders could flow end to end.'],['Pack & ship','I handled packaging and Shiprocket processing for customer orders.'],['Sell','At our campus stall I pulled people in and sold face to face. My first time selling in person, and I enjoyed it.'],['₹1.34L','Team revenue in three months.']];
 
 const CH={
- report:{photos:[['graduation','Graduation day at Woxsen',-3]],tag:'School & university · 2018 → 2024',t:'The path I was handed',note:'For a long time I studied what I thought I had to, or what was picked for me. I still gave it everything.',
+ report:{photos:[['graduation','Graduation day at Woxsen',-3],['cohort','My Masters’ Union cohort',2,1]],tag:'College & school · 2018 → now',t:'The path I was handed',note:'For a long time I studied what I thought I had to, or what was picked for me. I still gave it everything.',
   html:()=>`<div class="block"><h4>The report</h4>
    ${[['CGPA, Woxsen','3.44 / 4',86],['GRE','318 / 340',72.5],['IBDP Class XII','71%',71],['IGCSE Class X','77%',77]].map(([a,b,w])=>`<div class="meter"><div class="mt"><span>${a}</span><b>${b}</b></div><div class="bar"><i data-w="${w}"></i></div></div>`).join('')}</div>
    <div class="tl">
+    <article><span class="when">2026 → now</span><div><h5>Masters’ Union, Gurgaon</h5><p>PGP in Technology &amp; Business Management, Class of 2027. My first time studying by choice rather than by default (the boarding pass has that story).</p></div></article>
     <article><span class="when">2018 → 2019</span><div><h5>DRS International School</h5><p>IBDP and IGCSE in Hyderabad. Deputy Sports Captain and Community Service Captain.</p></div></article>
     <article><span class="when">2021 → 2024</span><div><h5>Woxsen University</h5><p>BBA in Data Science &amp; AI, Dean’s List. Rotaract, debate and sports analytics on the side (see the rosette and the tennis ball).</p></div></article>
-    <article><span class="when">Jun → Jul 2023</span><div><h5>Cigniti Technologies</h5><p>Project Intern. Researched causal inference and A/B testing methods; my documented findings were recognised by the Manager, Artificial Intelligence.</p></div></article>
     <article><span class="when">Research</span><div><h5>GenAI and the workforce</h5><p>Mixed-method research on how enterprises adopt generative AI, using surveys and a literature review, ending in recommendations for responsible adoption and workforce planning.</p></div></article>
     <article><span class="when">2023</span><div><h5>Certifications</h5><p>Google Project Management, Foundations of Business Strategy, and Excel for Data Analytics, all on Coursera.</p></div></article>
    </div>`,
@@ -581,11 +580,12 @@ const CH={
      $$('.tz-panel',r).forEach(p=>p.classList.toggle('on',p.dataset.k===(hr<17.5?'team':'client')));};
    inp.oninput=()=>set(+inp.value);set(9);
    if(MOTION){const o={v:9};gsap.to(o,{v:21,duration:2.6,delay:.5,ease:'power1.inOut',onUpdate:()=>{inp.value=o.v;set(o.v);}});}}},
- rosette:{photos:[['globalvillage','Putting up posters for Woxsen Global Village',-3]],tag:'Leadership · Woxsen University',t:'Best Vice President',note:'I wanted Rotaract to stop feeling like boring social service. So we built a Wheel of Fortune.',
-  html:()=>`<p class="body">As Vice President of the Rotaract Club, much of running our 25-member committee fell to me, because the President was often unavailable. I handled operations and people issues, and for our college-wide fundraiser I designed a Wheel of Fortune game, built with help from a carpentry workshop. We sold small items alongside it and raised enough for a cricket kit for a local school.</p>
+ rosette:{photos:[['globalvillage','Putting up posters for Woxsen Global Village',-3]],tag:'Achievements & leadership',t:'On the record',note:'Titles, ranks and finish lines, from the tennis court to the Rotaract club.',
+  html:()=>`<div class="facts"><div class="fact"><b>#1 / 250+</b><span>Best Vice President across Woxsen’s clubs</span></div><div class="fact"><b>U-12 · U-14</b><span>State-level tennis champion, Hyderabad</span></div><div class="fact"><b>Dean’s List</b><span>Woxsen University, CGPA 3.44</span></div><div class="fact"><b>318</b><span>GRE score</span></div><div class="fact"><b>Runner-up</b><span>Mixed doubles pickleball, Masters’ Union</span></div><div class="fact"><b>10K</b><span>Hyderabad Marathon finisher</span></div><div class="fact"><b>Cigniti</b><span>Research recognised by the Manager, Artificial Intelligence</span></div></div>
+   <p class="body">The award I’m proudest of came from Rotaract. As Vice President, much of running our 25-member committee fell to me, because the President was often unavailable. I handled operations and people issues, and for our college-wide fundraiser I designed a Wheel of Fortune game, built with help from a carpentry workshop. We sold small items alongside it and raised enough for a cricket kit for a local school.</p>
    <div class="block"><h4>Spin it yourself</h4><div class="wheel-wrap"><div class="wheel"><svg id="wsvg" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
-   <div style="display:grid;gap:12px;justify-items:start;width:100%"><div class="wheel-out" id="wout" aria-live="polite"><b>Ready?</b><span>Spin to land on a piece of the story.</span></div><button type="button" class="btn lilac" id="spin"><span>Spin the wheel</span></button></div></div></div>
-   <div class="facts"><div class="fact"><b>#1 / 250+</b><span>Best Vice President across Woxsen’s clubs</span></div><div class="fact"><b>10+</b><span>Inter-college debate events as Senior Executive, Debate Club</span></div></div>`,
+   <div style="display:grid;gap:12px;justify-items:start;width:100%"><div class="wheel-out" id="wout" aria-live="polite"><b>Ready?</b><span>Spin to land on one of my achievements.</span></div><button type="button" class="btn lilac" id="spin"><span>Spin the wheel</span></button></div></div></div>
+   <div class="block"><h4>Leadership</h4><p style="margin:0">As Senior Executive of the Debate Club, I helped run 10+ inter-college debate events, from coordinating speakers and judges to emceeing.</p></div>`,
   init:r=>{const cols=['#CDB8F5','#FBD5C6','#CDEBDB','#FAEFC0','#D4E2FA','#F6B9C8'],n=WHEEL.length;let h='';
    for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2;h+=`<path d="M100 100 L${100+96*Math.cos(a0)} ${100+96*Math.sin(a0)} A96 96 0 0 1 ${100+96*Math.cos(a1)} ${100+96*Math.sin(a1)} Z" fill="${cols[i]}" stroke="#2A1E3F" stroke-width="1.5"/>`;
      const am=(a0+a1)/2;h+=`<text x="${100+60*Math.cos(am)}" y="${100+60*Math.sin(am)}" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="middle" font-family="Big Shoulders Display,Impact,sans-serif" fill="#2A1E3F" transform="rotate(${am*180/Math.PI+90} ${100+60*Math.cos(am)} ${100+60*Math.sin(am)})">${String(i+1)}</text>`;}
@@ -615,7 +615,7 @@ const CH={
    $$('.tfb',r).forEach(b=>b.onclick=()=>filt(b.dataset.g));
    const SG={GOA:'India',KL:'India',USA:'USA',NLD:'Netherlands',SGP:'Singapore'};
    bs.forEach(b=>b.onclick=()=>{stamp(b);const g=SG[STAMPS[+b.dataset.i][2]];if(g)filt(g);});$('#stall',r).onclick=()=>bs.forEach((b,i)=>setTimeout(()=>stamp(b),reduce?0:i*160));}},
- label:{tag:'Masters’ Union · Jul → Sep 2026',t:'BASIK Store',note:'Three months, a team, a Shopify store built with Claude, and a stall where I learnt to sell.',
+ label:{tag:'Projects · Masters’ Union, Jul → Sep 2026',t:'BASIK Store',note:'Three months, a team, a Shopify store built with Claude, and a stall where I learnt to sell.',
   html:()=>`<div class="block journey"><h4>Follow the parcel</h4><div class="track"><span class="ln"></span><span class="fill" id="jfill"></span><span class="parcel" id="parcel"></span></div>
    <div class="jsteps" id="jsteps">${JOURNEY.map((j,i)=>`<button type="button" data-i="${i}">${j[0]}</button>`).join('')}</div>
    <div class="jcard" id="jcard" aria-live="polite"></div><div><button type="button" class="ghost" id="jnext">Next step →</button></div></div>
@@ -623,11 +623,10 @@ const CH={
   init:r=>{let i=0;const N=JOURNEY.length;const set=k=>{i=k;const pc=(k/(N-1));$('#parcel',r).style.left=`calc(14px + (100% - 28px) * ${pc})`;$('#jfill',r).style.width=`calc((100% - 28px) * ${pc})`;
    $$('#jsteps button',r).forEach((b,j)=>b.setAttribute('aria-current',j===k));$('#jcard',r).innerHTML=`<h5>${JOURNEY[k][0]}</h5><p>${JOURNEY[k][1]}</p>`;$('#jnext',r).textContent=k<N-1?'Next step →':'Start again';};
    $$('#jsteps button',r).forEach(b=>b.onclick=()=>set(+b.dataset.i));$('#jnext',r).onclick=()=>set((i+1)%N);set(0);}},
- pass:{photos:[['cohort','My Masters’ Union cohort',-2,1],['sushi','Trying new things',4]],tag:'Masters’ Union · 2026 → now',t:'Choosing on purpose',note:'I left a job that was going well to find out what I actually like doing. MU felt like a safe space to do that.',
+ pass:{photos:[['sushi','Trying new things',4]],tag:'My story',t:'Choosing on purpose',note:'I left a job that was going well to find out what I actually like doing. MU felt like a safe space to do that.',
   html:()=>`<div class="block"><div class="route"><span>HYD<small>Home, all my life</small></span><span class="seg"></span><span>DEL</span><span class="seg"></span><span>GGN<small>Masters’ Union</small></span></div></div>
    <p class="body">For most of my life, the subjects I studied and the work I did were picked for me, or picked because I thought I had to. I got good at them anyway. Masters’ Union is where I start choosing on purpose. I’m figuring myself out, and I see that as a strength: it keeps me flexible and ready to take on whatever comes next.</p>
-   <div class="facts"><div class="fact"><b>New city</b><span>My first time living outside Hyderabad. Classmates from every part of India have widened how I see things.</span></div><div class="fact"><b>AI agents</b><span>Building websites with AI, and learning how quickly the world is changing as AI becomes so accessible.</span></div><div class="fact"><b>Selling</b><span>Running a physical stall for BASIK taught me sales, not just Shopify.</span></div></div>
-   <div class="block"><h4>The programme</h4><p style="margin:0">PGP in Technology &amp; Business Management, Masters’ Union, Gurgaon · Class of 2027</p></div>`},
+   <div class="facts"><div class="fact"><b>New city</b><span>My first time living outside Hyderabad. Classmates from every part of India have widened how I see things.</span></div><div class="fact"><b>AI agents</b><span>Building websites with AI, and learning how quickly the world is changing as AI becomes so accessible.</span></div><div class="fact"><b>Selling</b><span>Running a physical stall for BASIK taught me sales, not just Shopify.</span></div></div>`},
  pins:{tag:'Skills · each one has proof',t:'Pinned skills',note:'Every pin here was earned somewhere in this box. Tap one to see where.',
   html:()=>`<div class="pingrid" id="pg">${SKILLS.map((s,i)=>`<button type="button" class="pinb ${s[1]}" data-i="${i}" aria-pressed="false">${s[0]}</button>`).join('')}</div>
    <div class="proof" id="proof" aria-live="polite"></div>
@@ -654,30 +653,50 @@ const CH={
    if(MOTION){const f=$('.chap-obj .env-flap');f&&gsap.to(f,{rotationX:180,duration:.9,delay:.3,ease:'power2.inOut',transformPerspective:600});const s=$('.chap-obj .seal');s&&gsap.to(s,{scale:0,opacity:0,duration:.4,delay:.2});}}}
 };
 
+/* merge the three work keepsakes into one */
+{const _id=CH.id,_tr=CH.tracker,_pc=CH.postcard;
+ CH.id={photos:_id.photos,tag:'Work · Evergent and Cigniti',t:'Two months to my own client',note:_id.note,
+  html:()=>_id.html()
+   +`<h3 class="subh">The tracker that changed the weeks</h3>`+_tr.html()
+   +`<h3 class="subh">One day, two time zones</h3><p class="note" style="font-size:22px">${_pc.note}</p>`+_pc.html()
+   +`<h3 class="subh">Before that: Cigniti</h3><div class="block"><h4>Project Intern · Jun → Jul 2023 · Hyderabad</h4><p style="margin:0">Researched causal inference and A/B testing methods for enterprise decision-making. My documented findings were recognised by the Manager, Artificial Intelligence.</p></div>`,
+  init:r=>{_id.init(r);_tr.init(r);_pc.init(r);}};
+ delete CH.tracker;delete CH.postcard;}
+
 /* ---------- box ---------- */
 let opened=false;const seen=new Set();
 document.documentElement.classList.add('closed');
 $('#dots').innerHTML=ORDER.map(()=>'<i></i>').join('');
-function updateCount(){$('#cnt').textContent=`${seen.size} of 13 opened`;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',seen.has(ORDER[i])));}
-function openBox(){if(opened)return;opened=true;
- const finish=()=>{document.documentElement.classList.remove('closed');};
- if(!MOTION){finish();return;}
+function updateCount(){$('#cnt').textContent=`${seen.size} of 11 opened`;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',seen.has(ORDER[i])));}
+let boxTL=null,spilled=false,acc=0;
+function spill(){if(spilled)return;spilled=true;opened=true;
  const objs=$$('#spread .obj');const bx=$('#bx').getBoundingClientRect();const cx=bx.left+bx.width/2,cy=bx.top+bx.height*.45;
- $('#bx').style.animation='none';gsap.set('.table-head',{opacity:0});
- gsap.timeline()
-  .to('#bow',{scale:1.2,rotation:-8,duration:.18,ease:'power2.out'})
+ document.documentElement.classList.remove('closed');$('.box-stage').style.display='flex';
+ objs.forEach((o,i)=>{const r=o.getBoundingClientRect();gsap.fromTo(o,{x:cx-(r.left+r.width/2),y:cy-(r.top+r.height/2),scale:.15,rotation:gsap.utils.random(-60,60),opacity:0},{x:0,y:0,scale:1,rotation:0,opacity:1,duration:1.2,ease:'expo.out',delay:.05*i,onComplete:()=>{gsap.set(o,{clearProps:'transform,translate,rotate,scale'});['transform','translate','rotate','scale'].forEach(k=>o.style.removeProperty(k));}});});
+ gsap.to('.table-head',{opacity:1,duration:.8,delay:.9});
+ gsap.to('.box-stage',{opacity:0,y:80,duration:.8,ease:'power2.in',delay:.2,onComplete:()=>{$('.box-stage').style.display='';$('.box-stage').style.opacity='';}});}
+function buildBox(){if(boxTL)return;$('#bx').style.animation='none';gsap.set('.table-head',{opacity:0});
+ boxTL=gsap.timeline({paused:true})
+  .to('#scrollcue',{opacity:0,y:10,duration:.2},0)
+  .to('#bow',{scale:1.2,rotation:-8,duration:.18,ease:'power2.out'},0)
   .to('#bow',{scale:0,rotation:40,opacity:0,duration:.3,ease:'back.in(2)'})
   .to('#gtag',{y:120,rotation:40,opacity:0,duration:.5,ease:'power2.in'},'<')
   .to('#rbv',{scaleY:0,duration:.35,ease:'power3.in'},'<.1')
   .to('#rbh',{scaleX:0,duration:.35,ease:'power3.in'},'<')
   .to('#lid',{y:-30,rotation:-6,duration:.25,ease:'power2.out'})
   .to('#lid',{y:-260,x:140,rotation:-38,opacity:0,duration:.6,ease:'power2.in'})
-  .to('#bxglow',{opacity:1,scale:1.6,duration:.5},'<.1')
-  .add(()=>{document.documentElement.classList.remove('closed');$('.box-stage').style.display='flex';
-    objs.forEach((o,i)=>{const r=o.getBoundingClientRect();gsap.fromTo(o,{x:cx-(r.left+r.width/2),y:cy-(r.top+r.height/2),scale:.15,rotation:gsap.utils.random(-60,60),opacity:0},{x:0,y:0,scale:1,rotation:0,opacity:1,duration:1.2,ease:'expo.out',delay:.05*i});});
-    gsap.to('.table-head',{opacity:1,duration:.8,delay:.9});
-    gsap.to('.box-stage',{opacity:0,y:80,duration:.8,ease:'power2.in',delay:.2,onComplete:()=>{$('.box-stage').style.display='';$('.box-stage').style.opacity='';}});});
-}
+  .to('#bxglow',{opacity:1,scale:1.6,duration:.5},'<.1');}
+function openBox(){if(opened||spilled)return;
+ if(!MOTION){opened=true;document.documentElement.classList.remove('closed');return;}
+ opened=true;buildBox();gsap.killTweensOf(boxTL);const left=1-boxTL.progress();
+ gsap.to(boxTL,{progress:1,duration:Math.max(.25,1.6*left),ease:'none',onComplete:spill});}
+// scroll / swipe / keys open the box gradually
+function nudge(d){if(opened)return;if(!MOTION){openBox();return;}buildBox();acc=Math.min(1,Math.max(0,acc+d));
+ if(acc>=1){openBox();return;}gsap.to(boxTL,{progress:acc*.92,duration:.45,ease:'power2.out',overwrite:true});}
+addEventListener('wheel',e=>{if(opened)return;e.preventDefault();nudge(window.gsap?e.deltaY/700:1);},{passive:false});
+let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(opened||ty===null)return;e.preventDefault();const y=e.touches[0].clientY;nudge((ty-y)/260);ty=y;},{passive:false});
+addEventListener('keydown',e=>{if(opened)return;if(['ArrowDown','PageDown','End',' '].includes(e.key)&&e.target===document.body){e.preventDefault();openBox();}});
 $('#bx').addEventListener('click',openBox);$('#openbox').addEventListener('click',openBox);
 $('#brand').addEventListener('click',e=>{e.preventDefault();if(!$('#chap').hidden)closeChap();scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
 $('#navcontact').addEventListener('click',()=>{openBox();setTimeout(()=>openChap('envelope'),opened&&MOTION?0:0);});
@@ -688,7 +707,7 @@ function openChap(k){const c=CH[k];if(!c)return;const src=$(`#spread .obj[data-k
  const clone=src.cloneNode(true);clone.removeAttribute('style');clone.removeAttribute('id');clone.classList.remove('seen');clone.setAttribute('tabindex','-1');clone.setAttribute('aria-hidden','true');
  $$('[id]',clone).forEach(e=>e.removeAttribute('id'));
  const idx=ORDER.indexOf(k),next=ORDER[(idx+1)%ORDER.length],nextName=$(`#spread .obj[data-k="${next}"]`).getAttribute('aria-label').split(':')[0];
- $('#chapin').innerHTML=`<div class="chap-obj"><span class="idx">Keepsake ${String(idx+1).padStart(2,'0')} / 13</span></div>
+ $('#chapin').innerHTML=`<div class="chap-obj"><span class="idx">Keepsake ${String(idx+1).padStart(2,'0')} / 11</span></div>
   <div class="chap-txt"><div class="chap-top"><p class="eyebrow">${c.tag}</p><button class="x" type="button" aria-label="Put it back in the box">×</button></div>
    <h2 id="chap-t">${c.t}</h2><p class="note">“${c.note}”</p>${c.html()}${c.photos?`<div class="photos">${c.photos.map(([f,cap,r,w])=>`<figure class="pol${w?' wide':''}" style="--r:${r}deg"><img src="${IMG(f)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}
    <div class="chap-nav"><button class="btn" type="button" id="cback"><span>Put it back</span></button><button class="btn lilac" type="button" id="cnext"><span>Next: ${nextName} →</span></button></div></div>`;
@@ -699,7 +718,7 @@ function openChap(k){const c=CH[k];if(!c)return;const src=$(`#spread .obj[data-k
  c.init&&c.init($('#chapin'));
  $('.x',$('#chapin')).onclick=$('#cback').onclick=()=>closeChap();$('#cnext').onclick=()=>openChap(next);
  $('.x',$('#chapin')).focus({preventScroll:true});
- if(!seen.has(k)){seen.add(k);src.classList.add('seen');updateCount();if(seen.size===13&&k!=='envelope'){setTimeout(()=>{$('#toast').hidden=false;},600);}}
+ if(!seen.has(k)){seen.add(k);src.classList.add('seen');updateCount();if(seen.size===11&&k!=='envelope'){setTimeout(()=>{$('#toast').hidden=false;},600);}}
 }
 function closeChap(){const w=$('#chap');const done=()=>{w.hidden=true;document.body.style.overflow='';lastObj&&lastObj.focus({preventScroll:true});};
  if(MOTION){gsap.to('#chapin',{y:50,opacity:0,scale:.97,duration:.3,ease:'power2.in'});gsap.to(w,{opacity:0,duration:.3,onComplete:done});}else done();}
@@ -708,12 +727,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#chap').hidden)closeChap
 $('#toastgo').onclick=()=>{$('#toast').hidden=true;openChap('envelope');};
 
 /* ---------- pick up / drag ---------- */
+const R=o=>parseFloat(o.style.getPropertyValue('--r'))||0;
 $$('#spread .obj').forEach(o=>{
  let sx=0,sy=0,bx=0,by=0,moved=false,down=false,fine=false;
  o.addEventListener('pointerdown',e=>{fine=e.pointerType==='mouse';down=true;moved=false;sx=e.clientX;sy=e.clientY;bx=MOTION?gsap.getProperty(o,'x'):0;by=MOTION?gsap.getProperty(o,'y'):0;if(fine&&MOTION)o.setPointerCapture(e.pointerId);});
  o.addEventListener('pointermove',e=>{if(!down||!fine||!MOTION)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)>6){moved=true;o.classList.add('dragging');}
-   if(moved)gsap.set(o,{x:bx+dx,y:by+dy,rotation:gsap.utils.clamp(-12,12,dx/14)});});
- const up=()=>{if(!down)return;down=false;if(moved){o.classList.remove('dragging');gsap.to(o,{rotation:0,duration:.6,ease:'elastic.out(1,.5)'});}};
+   if(moved)gsap.set(o,{x:bx+dx,y:by+dy,rotation:R(o)+gsap.utils.clamp(-12,12,dx/14)});});
+ const up=()=>{if(!down)return;down=false;if(moved){o.classList.remove('dragging');gsap.to(o,{rotation:R(o),duration:.6,ease:'elastic.out(1,.5)',onComplete:()=>o.style.removeProperty('scale')});}};
  o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up);
  o.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;return;}openChap(o.dataset.k);});
 });

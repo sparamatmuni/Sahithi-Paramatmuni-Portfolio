@@ -748,7 +748,7 @@ function openChap(k){const c=CH[k];if(!c)return;clearChapTimers();const src=$(`#
  c.init&&c.init($('#chapin'));
  $('.x',$('#chapin')).onclick=$('#cback').onclick=()=>closeChap();$('#cnext').onclick=()=>openChap(next);
  $('.x',$('#chapin')).focus({preventScroll:true});
- if(!seen.has(k)){seen.add(k);src.classList.add('seen');updateCount();if(seen.size===11){chapLater(()=>{$('#toast').hidden=false;},600);}}
+ if(!seen.has(k)){seen.add(k);src.classList.add('seen');updateCount();if(seen.size===11){setTimeout(()=>{$('#toast').hidden=false;},600);}}
 }
 function closeChap(){clearChapTimers();const w=$('#chap');const done=()=>{w.hidden=true;document.body.style.overflow='';lastObj&&lastObj.focus({preventScroll:true});};
  if(MOTION){gsap.to('#chapin',{y:50,opacity:0,scale:.97,duration:.3,ease:'power2.in'});gsap.to(w,{opacity:0,duration:.3,onComplete:done});}else done();}

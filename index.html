@@ -305,6 +305,18 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 /* route */
 .route{display:flex;align-items:center;gap:10px;font:900 clamp(34px,5vw,56px)/1 var(--f-giant)}
 .route .seg{flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--lilac-deep) 0 8px,transparent 8px 14px);position:relative}
+.route .seg::after{content:"";position:absolute;right:-4px;top:50%;transform:translateY(-50%);border-left:11px solid var(--lilac-deep);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.route .seg.next{background:repeating-linear-gradient(90deg,var(--lilac-deep) 0 8px,transparent 8px 14px);background-size:28px 100%;animation:march 1.2s linear infinite}
+@keyframes march{to{background-position:28px 0}}
+.route{min-width:0}.route .seg{min-width:24px}.route small{max-width:22ch}
+@media(max-width:560px){.route{flex-direction:column;align-items:flex-start;gap:6px;font-size:40px}
+ .route .seg{flex:none;width:3px;height:30px;min-width:0;margin-left:26px;background:repeating-linear-gradient(180deg,var(--lilac-deep) 0 7px,transparent 7px 12px)}
+ .route .seg::after{right:auto;top:auto;bottom:-6px;left:50%;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid var(--lilac-deep);border-bottom:0}
+ .route .seg.next{background:repeating-linear-gradient(180deg,var(--lilac-deep) 0 7px,transparent 7px 12px);background-size:100% 24px;animation:marchv 1.2s linear infinite}
+ .route .anyw{font-size:44px;margin-top:4px}.route small{max-width:none}}
+@keyframes marchv{to{background-position:0 24px}}
+.route .anyw{font:700 clamp(30px,4.4vw,54px)/1 var(--f-hand);color:var(--lilac-deep);text-transform:none;letter-spacing:0;rotate:-3deg}
+.route .anyw small{rotate:3deg}
 .route small{font:600 11px var(--f-mono);display:block;color:var(--muted);letter-spacing:.08em}
 
 /* pins chapter */
@@ -697,7 +709,7 @@ const CH={
    $$('#jsteps button',r).forEach((b,j)=>b.setAttribute('aria-current',j===k));$('#jcard',r).innerHTML=`<h5>${JOURNEY[k][0]}</h5><p>${JOURNEY[k][1]}</p>`;$('#jnext',r).textContent=k<N-1?'Next step →':'Start again';};
    $$('#jsteps button',r).forEach(b=>b.onclick=()=>set(+b.dataset.i));$('#jnext',r).onclick=()=>set((i+1)%N);set(0);}},
  pass:{cover:['sushi','Trying new things',4],glance:[['HYD → GGN','first move away'],['2+ yrs','work before MU'],['Open','to relocating anywhere']],tag:'My story',t:'Choosing on purpose',note:'I left a job that was going well to find out what I actually enjoy.',
-  html:()=>`<div class="block"><div class="route"><span>HYD<small>Home, all my life</small></span><span class="seg"></span><span>DEL</span><span class="seg"></span><span>GGN<small>Masters’ Union</small></span></div></div>
+  html:()=>`<div class="block"><div class="route"><span>HYD<small>Home, all my life</small></span><span class="seg"></span><span>GGN<small>Masters’ Union · now</small></span><span class="seg next"></span><span class="anyw">Anywhere<small>Next stop · open to it</small></span></div></div>
    <p class="body">My subjects and first job were chosen for me. I did well anyway. Masters’ Union is where I choose on purpose. I moved cities for it, and I’m happy to move again wherever the right role is.</p>
    <div class="facts"><div class="fact"><b>New city</b><span>First time living outside Hyderabad</span></div><div class="fact"><b>AI agents</b><span>Building with AI, watching how fast it’s changing</span></div><div class="fact"><b>Selling</b><span>Learnt sales at a real stall</span></div><div class="fact"><b>Any city</b><span>Open to relocating, and excited to explore new places</span></div></div>`},
  pins:{glance:[['8','core skills'],['9','tools'],['3','certifications']],tag:'Skills',t:'Pinned skills',note:'Tap a pin to see where I earned it.',

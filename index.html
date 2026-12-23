@@ -522,6 +522,8 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let chapTimers=[];const chapLater=(fn,ms)=>{const id=setTimeout(()=>{chapTimers=chapTimers.filter(x=>x!==id);fn();},ms);chapTimers.push(id);};
+const clearChapTimers=()=>{chapTimers.forEach(clearTimeout);chapTimers=[];};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOTION=!reduce && !!window.gsap;
 const ORDER=['pass','id','report','rosette','pins','label','ball','travel','recipe','notebook','envelope'];
@@ -560,7 +562,7 @@ const CH={
     <article><span class="when">2018 → 2019</span><div><h5>DRS International School</h5><p>IBDP 71% · IGCSE 77% · Deputy Sports Captain · Community Service Captain</p></div></article>
     <article><span class="when">2023 → 2024</span><div><h5>Certifications</h5><p>Google Project Management · Foundations of Business Strategy · Excel for Data Analytics (Coursera)</p></div></article>
    </div>`,
-  init:r=>setTimeout(()=>$$('.bar i',r).forEach(i=>i.style.width=i.dataset.w+'%'),250)},
+  init:r=>chapLater(()=>$$('.bar i',r).forEach(i=>i.style.width=i.dataset.w+'%'),250)},
  id:{cover:['evergent','At Evergent, ID card and all',3],glance:[['2 mo','trainee → account owner'],['20','people coordinated'],['1 in 2 mo','incidents, down from weekly'],['Hourly','client updates']],tag:'Evergent · Jan 2024 → Apr 2026',t:'Two months to my own client',note:'Hired to shadow. Two months later, I owned the account.',
   html:()=>`<div class="facts"><div class="fact"><b>PM · BA</b><span>Program Manager – Business Analyst</span></div><div class="fact"><b>2 clients</b><span>OTT, pay-TV and broadband</span></div><div class="fact"><b>20 people</b><span>Dev, QA, BI and Support</span></div><div class="fact"><b>4 streams</b><span>OTT, DTH, FTTH · 2 countries</span></div></div>
    <div class="block story" id="story"></div>
@@ -619,7 +621,7 @@ const CH={
      const am=(a0+a1)/2;h+=`<text x="${100+60*Math.cos(am)}" y="${100+60*Math.sin(am)}" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="middle" font-family="Big Shoulders Display,Impact,sans-serif" fill="#2A1E3F" transform="rotate(${am*180/Math.PI+90} ${100+60*Math.cos(am)} ${100+60*Math.sin(am)})">${String(i+1)}</text>`;}
    h+=`<circle cx="100" cy="100" r="14" fill="#C7A15C" stroke="#2A1E3F" stroke-width="1.5"/>`;const sv=$('#wsvg',r);sv.innerHTML=h;let rot=0,busy=false;
    $('#spin',r).onclick=()=>{if(busy)return;busy=true;const k=Math.floor(Math.random()*n);const seg=360/n;const target=360-(k*seg+seg/2);rot=rot-(rot%360)+360*5+target;sv.style.transform=`rotate(${rot}deg)`;
-     setTimeout(()=>{$('#wout',r).innerHTML=`<b>${k+1} · ${WHEEL[k][0]}</b><span>${WHEEL[k][1]}</span>`;busy=false;},reduce?0:3600);};}},
+     chapLater(()=>{$('#wout',r).innerHTML=`<b>${k+1} · ${WHEEL[k][0]}</b><span>${WHEEL[k][1]}</span>`;busy=false;},reduce?0:3600);};}},
  ball:{cover:['marathon','Hyderabad Marathon 10K, medals and all',-4],glance:[['10+ yrs','competitive tennis'],['2','state titles'],['Finalist','pickleball'],['10K','finished']],tag:'Sports',t:'Always playing something',note:'Tennis, pickleball, padel, and now running.',
   html:()=>`<div class="tl">
     <article><span class="when">Tennis</span><div><h5>State champion, U-12 &amp; U-14</h5><p>10+ years competitive · Deputy Sports Captain at school</p></div></article>
@@ -641,7 +643,7 @@ const CH={
    const filt=g=>{$$('.tfb',r).forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));$$('#tg figure',r).forEach(f=>f.hidden=!(g==='All'||f.dataset.g===g));if(MOTION)gsap.from($$('#tg figure:not([hidden])',r),{y:20,opacity:0,stagger:.05,duration:.4});};
    $$('.tfb',r).forEach(b=>b.onclick=()=>filt(b.dataset.g));
    const SG={GOA:'India',KL:'India',USA:'USA',NLD:'Netherlands',SGP:'Singapore'};
-   bs.forEach(b=>b.onclick=()=>{stamp(b);const g=SG[STAMPS[+b.dataset.i][2]];if(g)filt(g);});$('#stall',r).onclick=()=>bs.forEach((b,i)=>setTimeout(()=>stamp(b),reduce?0:i*160));}},
+   bs.forEach(b=>b.onclick=()=>{stamp(b);const g=SG[STAMPS[+b.dataset.i][2]];if(g)filt(g);});$('#stall',r).onclick=()=>bs.forEach((b,i)=>chapLater(()=>stamp(b),reduce?0:i*160));}},
  label:{glance:[['₹1.2L','team revenue · 2 months'],['Shopify','store built with Claude'],['Stall','sales I owned'],['1','research project']],tag:'Projects',t:'BASIK Store',note:'A D2C brand, built and sold in 2 months.',
   html:()=>`<div class="block journey"><h4>Follow the parcel</h4><div class="track"><span class="ln"></span><span class="fill" id="jfill"></span><span class="parcel" id="parcel"></span></div>
    <div class="jsteps" id="jsteps">${JOURNEY.map((j,i)=>`<button type="button" data-i="${i}">${j[0]}</button>`).join('')}</div>
@@ -730,7 +732,7 @@ $('#navcontact').addEventListener('click',()=>{openBox();setTimeout(()=>openChap
 
 /* ---------- chapters ---------- */
 let cur=null,lastObj=null;
-function openChap(k){const c=CH[k];if(!c)return;const src=$(`#spread .obj[data-k="${k}"]`);lastObj=src;cur=k;
+function openChap(k){const c=CH[k];if(!c)return;clearChapTimers();const src=$(`#spread .obj[data-k="${k}"]`);lastObj=src;cur=k;
  const clone=src.cloneNode(true);clone.removeAttribute('style');clone.removeAttribute('id');clone.classList.remove('seen');clone.setAttribute('tabindex','-1');clone.setAttribute('aria-hidden','true');
  $$('[id]',clone).forEach(e=>e.removeAttribute('id'));
  const idx=ORDER.indexOf(k),next=ORDER[(idx+1)%ORDER.length],nextName=$(`#spread .obj[data-k="${next}"]`).getAttribute('aria-label').split(':')[0];
@@ -746,12 +748,19 @@ function openChap(k){const c=CH[k];if(!c)return;const src=$(`#spread .obj[data-k
  c.init&&c.init($('#chapin'));
  $('.x',$('#chapin')).onclick=$('#cback').onclick=()=>closeChap();$('#cnext').onclick=()=>openChap(next);
  $('.x',$('#chapin')).focus({preventScroll:true});
- if(!seen.has(k)){seen.add(k);src.classList.add('seen');updateCount();if(seen.size===11&&k!=='envelope'){setTimeout(()=>{$('#toast').hidden=false;},600);}}
+ if(!seen.has(k)){seen.add(k);src.classList.add('seen');updateCount();if(seen.size===11){chapLater(()=>{$('#toast').hidden=false;},600);}}
 }
-function closeChap(){const w=$('#chap');const done=()=>{w.hidden=true;document.body.style.overflow='';lastObj&&lastObj.focus({preventScroll:true});};
+function closeChap(){clearChapTimers();const w=$('#chap');const done=()=>{w.hidden=true;document.body.style.overflow='';lastObj&&lastObj.focus({preventScroll:true});};
  if(MOTION){gsap.to('#chapin',{y:50,opacity:0,scale:.97,duration:.3,ease:'power2.in'});gsap.to(w,{opacity:0,duration:.3,onComplete:done});}else done();}
 $('#chap').addEventListener('click',e=>{if(e.target.id==='chap')closeChap()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#chap').hidden)closeChap()});
+addEventListener('keydown',e=>{if(e.key!=='Tab'||$('#chap').hidden)return;
+ const w=$('#chap'),f=$$('a[href],button,input,select,textarea,[tabindex]',w).filter(el=>el.tabIndex>=0&&el.getClientRects().length>0&&!el.closest('[hidden]'));
+ if(!f.length)return;const first=f[0],last=f[f.length-1],a=document.activeElement;
+ if(!w.contains(a)||a===w){e.preventDefault();(e.shiftKey?last:first).focus();return;}
+ if(e.shiftKey&&a===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}
+});
 $('#toastgo').onclick=()=>{$('#toast').hidden=true;openChap('envelope');};
 
 

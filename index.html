@@ -386,7 +386,17 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 .bub{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45}
 .bub.q{justify-self:end;background:var(--plum);color:var(--lilac-50);border-bottom-right-radius:6px}
 .bub.a{justify-self:start;background:#fff;color:var(--plum);border:1px solid var(--line);border-bottom-left-radius:6px}
-.bub.a .go{display:inline-block;margin-top:8px;border:1.5px solid var(--plum);background:var(--lilac-100);color:var(--plum);border-radius:999px;padding:4px 12px;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.ask-box{position:relative}
+.ans-pop{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:20;background:#fff;color:var(--plum);border:1.5px solid var(--plum);border-radius:20px;padding:12px 14px 14px 18px;box-shadow:0 24px 44px -18px rgba(42,30,63,.5);max-height:min(320px,60svh);overflow-y:auto}
+.ap-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:4px}
+.ap-q{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ap-x{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--plum);font-size:20px;line-height:1;cursor:pointer}
+.ap-x:hover{background:var(--lilac-100)}
+.ap-a{font-size:15px;line-height:1.5}
+.ap-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px;font:600 12px var(--f-mono);color:var(--muted)}
+.ap-nav button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--plum);background:none;color:var(--plum);font-size:16px;cursor:pointer}
+.ap-nav button:disabled{opacity:.3;cursor:default}
+.ap-a .go,.bub.a .go{display:inline-block;margin-top:8px;border:1.5px solid var(--plum);background:var(--lilac-100);color:var(--plum);border-radius:999px;padding:4px 12px;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .dots3{display:inline-flex;gap:4px}.dots3 i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bl 1s infinite}.dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
 @keyframes bl{50%{opacity:.25}}
 .ask-note{font:12px var(--f-body);color:var(--muted);margin:8px 0 0}
@@ -447,9 +457,11 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
         <p>I’ve always kept little things from every part of my life. Each one holds a chapter. Tap one to open it. On a laptop, you can drag them around too.</p>
         <div class="ask" id="ask">
           <p class="ask-l"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M2 4c8 14 20 14 28 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 6l6 4-6 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>or ask me something</p>
-          <form id="askf" autocomplete="off"><label for="askq" class="sr">Ask Sahithi a question</label><input id="askq" type="text" maxlength="200" placeholder="e.g. What did you do at Evergent?"><button class="send" type="submit" aria-label="Ask">↑</button></form>
+          <div class="ask-box">
+            <form id="askf" autocomplete="off"><label for="askq" class="sr">Ask Sahithi a question</label><input id="askq" type="text" maxlength="200" placeholder="e.g. What did you do at Evergent?"><button class="send" type="submit" aria-label="Ask">↑</button></form>
+            <div class="ans-pop" id="thread" hidden aria-live="polite"></div>
+          </div>
           <div class="ask-chips" id="askc"></div>
-          <div class="thread" id="thread" aria-live="polite"></div>
           <p class="ask-note">Answers come from my portfolio, not a live AI.</p>
         </div>
         <figure class="pol me"><img src="img/headshot.jpg" alt="Sahithi Paramatmuni in a black blazer and striped shirt" width="733" height="1100"><figcaption>hi, I’m Sahithi</figcaption></figure>
@@ -802,14 +814,22 @@ const GEN=new Set(['run','play','win','won','next','fun','great','cool','nice','
 const OFF=['Ha, that one’s not in my memory box! Ask me about my work, studies, projects, sports or travels instead.','That’s outside what this box holds. Happy to talk about my work, my time at Masters’ Union, or my travels though!','Hmm, I can’t answer that one here. Try asking about Evergent, BASIK Store, tennis or baking.'];let offI=0;
 const match=q=>{const t=' '+q.toLowerCase().replace(/[^a-z0-9’' ]+/g,' ').replace(/\s+/g,' ')+' ';let best=null,bs=0;
  QA.forEach(x=>{let sc=0;x.k.forEach(k=>{const short=k.length<=3;if(short?t.includes(' '+k+' '):t.includes(k))sc+=GEN.has(k)?1:k.length>5||k.includes(' ')?3:2;});if(sc>bs){bs=sc;best=x;}});return bs>=2?best:null;};
-const th=$('#thread'),inp=$('#askq');
-const add=(cls,html)=>{const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;th.appendChild(d);th.scrollTop=th.scrollHeight;return d;};
-const ask=q=>{q=q.trim();if(!q)return;add('q',esc(q));const typing=add('a','<span class="dots3"><i></i><i></i><i></i></span>');
- const m=match(q);setTimeout(()=>{typing.innerHTML=m?esc(m.a)+(m.go?`<br><button type="button" class="go" data-k="${m.go}">Open ${NAMES[m.go]} →</button>`:''):esc(OFF[offI++%OFF.length]);th.scrollTop=th.scrollHeight;},reduce?0:550);};
+const pop=$('#thread'),inp=$('#askq'),box=$('#ask');let hist=[],hi=-1;
+const render=()=>{const h=hist[hi];if(!h){pop.hidden=true;return;}pop.hidden=false;
+ pop.innerHTML=`<div class="ap-top"><span class="ap-q">${esc(h.q)}</span><button type="button" class="ap-x" aria-label="Close answer">×</button></div><div class="ap-a">${h.a===null?'<span class="dots3"><i></i><i></i><i></i></span>':h.a}</div>${hist.length>1?`<div class="ap-nav"><button type="button" class="ap-prev" ${hi===0?'disabled':''} aria-label="Previous answer">‹</button><span>${hi+1} of ${hist.length}</span><button type="button" class="ap-next" ${hi===hist.length-1?'disabled':''} aria-label="Next answer">›</button></div>`:''}`;};
+const ask=q=>{q=q.trim();if(!q)return;const h={q,a:null};hist.push(h);if(hist.length>10)hist.shift();hi=hist.length-1;render();
+ const m=match(q);setTimeout(()=>{h.a=m?esc(m.a)+(m.go?`<br><button type="button" class="go" data-k="${m.go}">Open ${NAMES[m.go]} →</button>`:''):esc(OFF[offI++%OFF.length]);if(hist[hi]===h)render();},reduce?0:550);};
 $('#askc').innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
 $$('#askc button').forEach(b=>b.onclick=()=>ask(b.textContent));
 $('#askf').addEventListener('submit',e=>{e.preventDefault();ask(inp.value);inp.value='';});
-th.addEventListener('click',e=>{const b=e.target.closest('.go');if(b)openChap(b.dataset.k);});}
+pop.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('.go')){pop.hidden=true;openChap(t.closest('.go').dataset.k);}
+ else if(t.closest('.ap-x')){pop.hidden=true;inp.focus();}
+ else if(t.closest('.ap-prev')&&hi>0){hi--;render();}
+ else if(t.closest('.ap-next')&&hi<hist.length-1){hi++;render();}});
+document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!box.contains(e.target))pop.hidden=true;});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden&&$('#chap').hidden){pop.hidden=true;inp.focus();}});
+inp.addEventListener('focus',()=>{if(hist.length&&pop.hidden&&hist[hi].a!==null)render();});}
 /* ---------- pick up / drag ---------- */
 const R=o=>parseFloat(o.style.getPropertyValue('--r'))||0;
 $$('#spread .obj').forEach(o=>{

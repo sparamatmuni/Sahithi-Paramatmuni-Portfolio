@@ -824,11 +824,11 @@ $$('#askc button').forEach(b=>b.onclick=()=>ask(b.textContent));
 $('#askf').addEventListener('submit',e=>{e.preventDefault();ask(inp.value);inp.value='';});
 pop.addEventListener('click',e=>{const t=e.target;
  if(t.closest('.go')){pop.hidden=true;openChap(t.closest('.go').dataset.k);}
- else if(t.closest('.ap-x')){pop.hidden=true;inp.focus();}
+ else if(t.closest('.ap-x')){pop.hidden=true;}
  else if(t.closest('.ap-prev')&&hi>0){hi--;render();}
  else if(t.closest('.ap-next')&&hi<hist.length-1){hi++;render();}});
 document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!box.contains(e.target))pop.hidden=true;});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden&&$('#chap').hidden){pop.hidden=true;inp.focus();}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden&&$('#chap').hidden){pop.hidden=true;}});
 inp.addEventListener('focus',()=>{if(hist.length&&pop.hidden&&hist[hi].a!==null)render();});}
 /* ---------- pick up / drag ---------- */
 const R=o=>parseFloat(o.style.getPropertyValue('--r'))||0;

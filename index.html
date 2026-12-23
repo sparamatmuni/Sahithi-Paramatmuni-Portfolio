@@ -355,6 +355,39 @@ input[type=range]{width:100%;accent-color:var(--lilac-deep);height:28px}
 .glance span{font-size:13px;color:var(--muted)}
 .side-pol{width:min(230px,70%)!important}
 .m-only{display:none}
+.side-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:26px 20px;width:100%;max-width:460px;padding:8px 6px 4px}
+.side-photos.one{max-width:250px}
+.side-photos .pol{width:100%}
+.side-photos .pol.wide{grid-column:1/-1;width:100%}
+.side-extra{width:100%;max-width:460px}
+.album{display:grid;gap:12px;width:100%}
+.album .gl-h{margin:0}
+.tfb{min-height:36px}
+.prog{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:10px;align-items:start;margin-top:6px}
+.prog-ax{grid-column:1;align-self:start;display:flex;flex-direction:column;justify-content:space-between;height:180px;margin-top:30px;font:600 10px var(--f-mono);color:var(--muted);text-align:right}
+.pcol{display:grid;justify-items:center;text-align:center;gap:3px;min-width:0}
+.pgv{font:900 clamp(18px,2vw,26px)/1 var(--f-giant);margin-bottom:4px}
+.ptrack{position:relative;width:min(56px,100%);height:180px;border-radius:12px 12px 4px 4px;background:repeating-linear-gradient(180deg,var(--lilac-100) 0 1px,transparent 1px 45px),var(--lilac-50);display:flex;align-items:flex-end;overflow:visible}
+.pfill{display:block;width:100%;height:0;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--lilac-deep),var(--lilac));transition:height 1s cubic-bezier(.3,0,.2,1)}
+.pfill.todo{background:repeating-linear-gradient(135deg,var(--lilac) 0 6px,transparent 6px 12px);border:2px dashed var(--lilac-deep)}
+.ptag{position:absolute;left:50%;top:10px;transform:translateX(-50%) rotate(-4deg);z-index:1;white-space:nowrap;font:600 10px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;background:var(--butter);color:var(--plum);padding:3px 7px;border-radius:999px}
+.pga{font:900 15px/1 var(--f-giant);text-transform:uppercase;margin-top:6px}
+.pgb,.pgc{font-size:11px;color:var(--muted);line-height:1.25}
+.pnote{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.ytl{display:grid;gap:10px}
+.yrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.yl{font:900 15px/1.05 var(--f-giant);text-transform:uppercase}
+.yl small{display:block;font:500 11px var(--f-body);text-transform:none;color:var(--muted);margin-top:2px}
+.ytrack{position:relative;height:22px;background:var(--lilac-50);border-radius:999px}
+.ybar{position:absolute;top:3px;bottom:3px;border-radius:999px;background:var(--lilac-deep)}
+.ybar.work{background:repeating-linear-gradient(135deg,var(--peach) 0 6px,#f1bba7 6px 12px)}
+.ybar.now{background:linear-gradient(90deg,var(--lilac-deep),var(--lilac))}
+.yaxis .ytrack{background:none;height:16px}
+.yaxis .ytrack span{position:absolute;transform:translateX(-50%);font:600 10px var(--f-mono);color:var(--muted)}
+.yaxis .ytrack span:first-child{transform:none}.yaxis .ytrack span:last-child{transform:translateX(-100%)}
+@media(max-width:560px){.prog{grid-template-columns:30px repeat(5,minmax(0,1fr));gap:6px}.prog-ax{font-size:9px}.pgb{display:none}.pga{font-size:12px}.pgv{font-size:16px}.pgc{font-size:10px}.yrow{grid-template-columns:86px minmax(0,1fr)}.ptag{font-size:9px}}
+@media(max-width:820px){.d-only{display:none!important}.photos.m-only{display:flex}}
+@media(min-width:821px){.m-only{display:none!important}}
 .photos:has(> .m-only:only-child){display:none}
 .pts{margin:0;padding-left:18px;display:grid;gap:6px}
 @media(max-width:820px){.chap-obj .glance,.chap-obj .side-pol{display:none}.m-only{display:block}.photos:has(> .m-only:only-child){display:flex}.chap-obj{justify-content:center}.obj-slot{padding:10px 0 0}}
@@ -561,20 +594,21 @@ const SKILLS=[
 const WHEEL=[['Best VP','#1 of 250+ across Woxsen’s clubs, as Rotaract Vice President.'],['State champ','State tennis champion, U-12 and U-14, Hyderabad.'],['Dean’s List','Woxsen University, CGPA 3.44.'],['GRE 318','Out of 340.'],['Finalist','Mixed doubles, inter-frat pickleball, Masters’ Union.'],['10K','Hyderabad Marathon finisher.']];
 const IMG=f=>(window.IMGS&&IMGS[f])||('img/'+f+'.jpg');
 const TPH=[['us_goldengate','Golden Gate Bridge, San Francisco','USA',-3],['us_antelope','Antelope Canyon, Arizona','USA',3],['us_horseshoe','Horseshoe Bend, Arizona','USA',-2],['us_vegas','The Las Vegas Strip','USA',4],['us_wing','Snow-capped mountains from the window seat','USA',-4],['amsterdam','Amsterdam, thumbs up','Netherlands',-3],['hague','The Hague, by the Binnenhof','Netherlands',3,1],['markthal','Markthal, Rotterdam','Netherlands',-2],['dutchstreet','A Dutch sunset','Netherlands',4],['singapore','Supertrees at Gardens by the Bay','Singapore',-3],['in_house','Yellow walls and a tiled roof','India',3],['in_trail','A monsoon trail','India',-4],['in_tiles','A Portuguese-style tile mural','India',2]];
+const PROG=[['Class X','IGCSE','DRS',77,'77%',''],['Class XII','IBDP','DRS · 2019',71,'71%',''],['BBA','Data Science & AI','Woxsen · 2024',86,'3.44','Dean’s List'],['GRE','Graduate test','&nbsp;',93.5,'318',''],['PGP','Tech & Business','MU · 2027',null,'’27','Ongoing']];
+const YTL=[['School','DRS International',2018,2019.5,''],['University','Woxsen University',2021,2024.4,''],['Work','Evergent',2024,2026.3,'work'],['Postgrad','Masters’ Union',2026.4,2027.6,'now']];
 const STAMPS=[['Goa','India','GOA','#FBD5C6'],['Kerala','India','KL','#CDEBDB'],['United States','North America','USA','#D4E2FA'],['Spain','Europe','ESP','#FAEFC0'],['Netherlands','Europe','NLD','#FBD5C6'],['Switzerland','Europe','CHE','#F6B9C8'],['France','Europe','FRA','#CDB8F5'],['Singapore','Asia','SGP','#CDEBDB']];
 const JOURNEY=[['Source','Bottles, mugs and lunch boxes, branded as BASIK.'],['Build','Live Shopify store built with Claude: site, product pages, checkout.'],['Connect','Payment gateway, Shiprocket and marketing apps.'],['Pack & ship','I owned packaging and order shipping.'],['Sell','I ran sales at our campus stall.'],['₹1.2L','Team revenue in 2 months.']];
 
 const CH={
- report:{cover:['graduation','Graduation day at Woxsen',-3],photos:[['cohort','My Masters’ Union cohort',2,1]],glance:[['3.44','CGPA · Dean’s List'],['318','GRE'],['3','Coursera certificates'],['’27','Masters’ Union batch']],tag:'College · 2018 → now',t:'The path I was handed',note:'Chosen for me at first. I still gave it everything.',
-  html:()=>`<div class="block"><h4>The report</h4>
-   ${[['CGPA, Woxsen','3.44 / 4',86],['GRE','318 / 340',72.5],['IBDP Class XII','71%',71],['IGCSE Class X','77%',77]].map(([a,b,w])=>`<div class="meter"><div class="mt"><span>${a}</span><b>${b}</b></div><div class="bar"><i data-w="${w}"></i></div></div>`).join('')}</div>
-   <div class="tl">
-    <article><span class="when">2026 → now</span><div><h5>Masters’ Union</h5><p>PGP, Technology &amp; Business Management · Gurgaon</p></div></article>
-    <article><span class="when">2021 → 2024</span><div><h5>Woxsen University</h5><p>BBA, Data Science &amp; AI · CGPA 3.44 · Dean’s List</p></div></article>
-    <article><span class="when">2018 → 2019</span><div><h5>DRS International School</h5><p>IBDP 71% · IGCSE 77% · Deputy Sports Captain · Community Service Captain</p></div></article>
-    <article><span class="when">2023 → 2024</span><div><h5>Certifications</h5><p>Google Project Management · Foundations of Business Strategy · Excel for Data Analytics (Coursera)</p></div></article>
-   </div>`,
-  init:r=>chapLater(()=>$$('.bar i',r).forEach(i=>i.style.width=i.dataset.w+'%'),250)},
+ report:{cover:['graduation','Graduation day at Woxsen',-3],photos:[['cohort','My Masters’ Union cohort',2,1]],glance:[['3.44','CGPA · Dean’s List'],['318','GRE / 340'],['2027','Masters’ Union grad']],tag:'College · 2018 → now',t:'The path I was handed',note:'Chosen for me at first. I still gave it everything.',
+  html:()=>`<div class="block"><h4>Score progression · % of maximum</h4>
+   <div class="prog"><div class="prog-ax"><span>100%</span><span>75%</span><span>50%</span></div>
+   ${PROG.map(([a,b,c,v,lab,tag])=>`<div class="pcol"><b class="pgv">${lab}</b><div class="ptrack">${v===null?'<i class="pfill todo" data-h="100"></i>':`<i class="pfill" data-h="${(v-50)*2}"></i>`}${tag?`<span class="ptag">${tag}</span>`:''}</div><span class="pga">${a}</span><span class="pgb">${b}</span><span class="pgc">${c}</span></div>`).join('')}</div>
+   <p class="pnote">CGPA 3.44 / 4 = 86% · GRE 318 / 340 = 94% · chart starts at 50%</p></div>
+   <div class="block"><h4>Timeline</h4>
+   <div class="ytl">${YTL.map(([n,d,a,b,k])=>`<div class="yrow"><span class="yl">${n}<small>${d}</small></span><div class="ytrack"><i class="ybar ${k}" style="left:${(a-2018)/10*100}%;width:${(b-a)/10*100}%"></i></div></div>`).join('')}
+   <div class="yrow yaxis"><span></span><div class="ytrack">${[2018,2020,2022,2024,2026,2028].map(y=>`<span style="left:${(y-2018)/10*100}%">${y}</span>`).join('')}</div></div></div></div>`,
+  init:r=>chapLater(()=>$$('.pfill',r).forEach(i=>i.style.height=i.dataset.h+'%'),250)},
  id:{cover:['evergent','At Evergent, ID card and all',3],glance:[['2 mo','trainee → account owner'],['20','people coordinated'],['1 in 2 mo','incidents, down from weekly'],['Hourly','client updates']],tag:'Evergent · Jan 2024 → Apr 2026',t:'Two months to my own client',note:'Hired to shadow. Two months later, I owned the account.',
   html:()=>`<div class="facts"><div class="fact"><b>PM · BA</b><span>Program Manager – Business Analyst</span></div><div class="fact"><b>2 clients</b><span>OTT, pay-TV and broadband</span></div><div class="fact"><b>20 people</b><span>Dev, QA, BI and Support</span></div><div class="fact"><b>4 streams</b><span>OTT, DTH, FTTH · 2 countries</span></div></div>
    <div class="block story" id="story"></div>
@@ -643,16 +677,14 @@ const CH={
    </div>
    <div class="block"><h4>Keep a rally going</h4><div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><button type="button" class="obj o-ball" id="rallyball" aria-label="Hit the ball" style="--r:0deg;filter:none"><span class="ball"></span></button><div><b id="rally" style="font:900 48px/1 var(--f-giant)">0</b><p style="margin:4px 0 0">shots. Tap the ball.</p></div></div></div>`,
   init:r=>{let c=0;const b=$('#rallyball',r),l=$('#rally',r);b.onclick=()=>{c++;l.textContent=c;const s=$('.ball',b);s.classList.remove('bounce');void s.offsetWidth;s.classList.add('bounce');};}},
- travel:{cover:['amsterdam','Amsterdam, thumbs up',-3],glance:[['8','places'],['7','countries'],['3','continents']],tag:'Travel · 8 places so far',t:'Places I’ve collected',note:'Stamps so far. Tap one.',
+ travel:{side:()=>`<div class="album"><span class="hand gl-h">The photo album</span><div class="chips tf">${['All','USA','Netherlands','Singapore','India'].map((x,i)=>`<button type="button" class="tfb" data-g="${x}" aria-pressed="${i===0}">${x}</button>`).join('')}</div><div class="tg side-photos">${TPH.map(([f,cap,g,r,w])=>`<figure class="pol${w?' wide':''}" data-g="${g}" style="--r:${r}deg"><img src="${IMG(f)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div></div>`,glance:[['8','places'],['7','countries'],['3','continents']],tag:'Travel · 8 places so far',t:'Places I’ve collected',note:'Stamps so far. Tap one.',
   html:()=>`
    <div class="block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h4>Stamp my passport</h4><span class="eyebrow" id="stc">0 of 8 stamped</span></div>
    <div class="passbook" id="pb">${STAMPS.map((x,i)=>`<button type="button" class="stampb${i%2?' round':''}" data-i="${i}" style="--c:${x[3]};--r:${[-8,6,-4,10,-12,5,-6,9][i]}deg" aria-pressed="false" aria-label="Stamp ${x[0]}"><b>${x[2]}</b><span>${x[0]}</span></button>`).join('')}</div>
-   <div><button type="button" class="ghost" id="stall">Stamp them all</button></div></div>
-   <div class="block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h4>The photo album</h4><div class="chips" id="tf">${['All','USA','Netherlands','Singapore','India'].map((x,i)=>`<button type="button" class="tfb" data-g="${x}" aria-pressed="${i===0}">${x}</button>`).join('')}</div></div>
-   <div class="photos" id="tg">${TPH.map(([f,cap,g,r,w])=>`<figure class="pol${w?' wide':''}" data-g="${g}" style="--r:${r}deg"><img src="${IMG(f)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div></div>`,
+   <div><button type="button" class="ghost" id="stall">Stamp them all</button></div></div>`,
   init:r=>{const bs=$$('.stampb',r);const upd=()=>{$('#stc',r).textContent=`${bs.filter(b=>b.classList.contains('on')).length} of 8 stamped`;};
    const stamp=b=>{if(b.classList.contains('on'))return;b.classList.add('on','thunk');b.setAttribute('aria-pressed','true');upd();};
-   const filt=g=>{$$('.tfb',r).forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));$$('#tg figure',r).forEach(f=>f.hidden=!(g==='All'||f.dataset.g===g));if(MOTION)gsap.from($$('#tg figure:not([hidden])',r),{y:20,opacity:0,stagger:.05,duration:.4});};
+   const filt=g=>{$$('.tfb',r).forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));$$('.tg figure',r).forEach(f=>f.hidden=!(g==='All'||f.dataset.g===g));if(MOTION)gsap.from($$('.tg figure:not([hidden])',r).filter(f=>f.getClientRects().length),{y:20,opacity:0,stagger:.05,duration:.4});};
    $$('.tfb',r).forEach(b=>b.onclick=()=>filt(b.dataset.g));
    const SG={GOA:'India',KL:'India',USA:'USA',NLD:'Netherlands',SGP:'Singapore'};
    bs.forEach(b=>b.onclick=()=>{stamp(b);const g=SG[STAMPS[+b.dataset.i][2]];if(g)filt(g);});$('#stall',r).onclick=()=>bs.forEach((b,i)=>chapLater(()=>stamp(b),reduce?0:i*160));}},
@@ -664,14 +696,15 @@ const CH={
   init:r=>{let i=0;const N=JOURNEY.length;const set=k=>{i=k;const pc=(k/(N-1));$('#parcel',r).style.left=`calc(14px + (100% - 28px) * ${pc})`;$('#jfill',r).style.width=`calc((100% - 28px) * ${pc})`;
    $$('#jsteps button',r).forEach((b,j)=>b.setAttribute('aria-current',j===k));$('#jcard',r).innerHTML=`<h5>${JOURNEY[k][0]}</h5><p>${JOURNEY[k][1]}</p>`;$('#jnext',r).textContent=k<N-1?'Next step →':'Start again';};
    $$('#jsteps button',r).forEach(b=>b.onclick=()=>set(+b.dataset.i));$('#jnext',r).onclick=()=>set((i+1)%N);set(0);}},
- pass:{cover:['sushi','Trying new things',4],glance:[['HYD → GGN','first move away'],['2+ yrs','work before MU'],['Open','to what’s next']],tag:'My story',t:'Choosing on purpose',note:'I left a job that was going well to find out what I actually enjoy.',
+ pass:{cover:['sushi','Trying new things',4],glance:[['HYD → GGN','first move away'],['2+ yrs','work before MU'],['Open','to relocating anywhere']],tag:'My story',t:'Choosing on purpose',note:'I left a job that was going well to find out what I actually enjoy.',
   html:()=>`<div class="block"><div class="route"><span>HYD<small>Home, all my life</small></span><span class="seg"></span><span>DEL</span><span class="seg"></span><span>GGN<small>Masters’ Union</small></span></div></div>
-   <p class="body">My subjects and first job were chosen for me. I did well anyway. Masters’ Union is where I choose on purpose, and staying open keeps me ready for any challenge.</p>
-   <div class="facts"><div class="fact"><b>New city</b><span>First time living outside Hyderabad</span></div><div class="fact"><b>AI agents</b><span>Building with AI, watching how fast it’s changing</span></div><div class="fact"><b>Selling</b><span>Learnt sales at a real stall</span></div></div>`},
- pins:{glance:[['8','core skills'],['9','tools'],['Every one','backed by a story here']],tag:'Skills',t:'Pinned skills',note:'Tap a pin to see where I earned it.',
+   <p class="body">My subjects and first job were chosen for me. I did well anyway. Masters’ Union is where I choose on purpose. I moved cities for it, and I’m happy to move again wherever the right role is.</p>
+   <div class="facts"><div class="fact"><b>New city</b><span>First time living outside Hyderabad</span></div><div class="fact"><b>AI agents</b><span>Building with AI, watching how fast it’s changing</span></div><div class="fact"><b>Selling</b><span>Learnt sales at a real stall</span></div><div class="fact"><b>Any city</b><span>Open to relocating, and excited to explore new places</span></div></div>`},
+ pins:{glance:[['8','core skills'],['9','tools'],['3','certifications']],tag:'Skills',t:'Pinned skills',note:'Tap a pin to see where I earned it.',
   html:()=>`<div class="pingrid" id="pg">${SKILLS.map((s,i)=>`<button type="button" class="pinb ${s[1]}" data-i="${i}" aria-pressed="false">${s[0]}</button>`).join('')}</div>
    <div class="proof" id="proof" aria-live="polite"></div>
-   <div class="block"><h4>Tools</h4><div class="chips">${['JIRA','Smartsheet','Excel','SQL (basic)','Data analysis','A/B testing','Shopify','Shiprocket','GenAI tools'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,
+   <div class="block"><h4>Tools</h4><div class="chips">${['JIRA','Smartsheet','Excel','SQL (basic)','Data analysis','A/B testing','Shopify','Shiprocket','GenAI tools'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>
+   <div class="block"><h4>Certifications · Coursera</h4><div class="chips">${['Google Project Management · 2023','Foundations of Business Strategy · 2024','Excel for Data Analytics · 2024'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,
   init:r=>{const show=i=>{$$('.pinb',r).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const s=SKILLS[i];$('#proof',r).innerHTML=`<h5>${s[0]}</h5><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul>`;};
    $$('.pinb',r).forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);}},
  recipe:{cover:['anniversary','An anniversary cake and cupcakes',-3],photos:[['dollcake','A doll cake',4],['cupcakes','Strawberry and blueberry cupcakes',-2],['redvelvet','Red velvet, cakesicles and white chocolate hearts',3],['dripcake','Chocolate drip cake',-4],['brownies','Brownies and chocolate-dipped strawberries',2]],glance:[['Cakes','birthdays & anniversaries'],['Cupcakes','berry-topped'],['Brownies','with dipped strawberries']],tag:'Baking',t:'Baking for my people',note:'Custom orders once. Family bakes now.',
@@ -748,10 +781,11 @@ function openChap(k){const c=CH[k];if(!c)return;clearChapTimers();const src=$(`#
  const clone=src.cloneNode(true);clone.removeAttribute('style');clone.removeAttribute('id');clone.classList.remove('seen');clone.setAttribute('tabindex','-1');clone.setAttribute('aria-hidden','true');
  $$('[id]',clone).forEach(e=>e.removeAttribute('id'));
  const idx=ORDER.indexOf(k),next=ORDER[(idx+1)%ORDER.length],nextName=$(`#spread .obj[data-k="${next}"]`).getAttribute('aria-label').split(':')[0];
- const ph=[...(c.cover?[[c.cover[0],c.cover[1],c.cover[2],0,'m-only']]:[]),...(c.photos||[])];
- $('#chapin').innerHTML=`<div class="chap-obj"><span class="idx">Keepsake ${String(idx+1).padStart(2,'0')} / 11</span><div class="obj-slot"></div>${c.glance?`<div class="glance"><span class="hand gl-h">At a glance</span><ul>${c.glance.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`:''}${c.cover?`<figure class="pol side-pol" style="--r:${c.cover[2]}deg"><img src="${IMG(c.cover[0])}" alt="${c.cover[1]}"><figcaption>${c.cover[1]}</figcaption></figure>`:''}</div>
+ const ph=[...(c.cover?[c.cover]:[]),...(c.photos||[])];
+ const pols=ph.map(([f,cap,r,w])=>`<figure class="pol${w?' wide':''}" style="--r:${r}deg"><img src="${IMG(f)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('');
+ $('#chapin').innerHTML=`<div class="chap-obj"><span class="idx">Keepsake ${String(idx+1).padStart(2,'0')} / 11</span><div class="obj-slot"></div>${c.glance?`<div class="glance"><span class="hand gl-h">At a glance</span><ul>${c.glance.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`:''}${ph.length?`<div class="side-photos d-only${ph.length===1?' one':''}">${pols}</div>`:''}${c.side?`<div class="d-only side-extra">${c.side()}</div>`:''}</div>
   <div class="chap-txt"><div class="chap-top"><p class="eyebrow">${c.tag}</p><button class="x" type="button" aria-label="Put it back in the box">×</button></div>
-   <h2 id="chap-t">${c.t}</h2><p class="note">“${c.note}”</p>${c.html()}${ph.length?`<div class="photos">${ph.map(([f,cap,r,w,cls])=>`<figure class="pol${w?' wide':''}${cls?' '+cls:''}" style="--r:${r}deg"><img src="${IMG(f)}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}
+   <h2 id="chap-t">${c.t}</h2><p class="note">“${c.note}”</p>${c.html()}${ph.length?`<div class="photos m-only">${pols}</div>`:''}${c.side?`<div class="m-only">${c.side()}</div>`:''}
    <div class="chap-nav"><button class="btn" type="button" id="cback"><span>Put it back</span></button><button class="btn lilac" type="button" id="cnext"><span>Next: ${nextName} →</span></button></div></div>`;
  $('.obj-slot',$('#chapin')).appendChild(clone);
  const w=$('#chap');w.hidden=false;document.body.style.overflow='hidden';$('.chap-txt').scrollTop=0;
@@ -790,9 +824,10 @@ $('#toastgo').onclick=()=>{$('#toast').hidden=true;openChap('envelope');};
  {k:['launch','football','phase','scope','deadline','brd','requirement','gtm'],a:'A vague, year-old BRD made a 3–4 month launch look like 12+ months. I split it into 2 phases, and Phase 1 went live on time for football season.',go:'id'},
  {k:['commercial','cashback','churn','pitch','sales','sell','revenue','business sense'],a:'I matched a tier-based cashback offer to a client’s churn and co-pitched it; they adopted it. At Masters’ Union, my team’s D2C brand made ₹1.2L in 2 months, and I ran stall sales.',go:'label'},
  {k:['cigniti','intern'],a:'At Cigniti (Jun–Jul 2023) I researched causal inference and A/B testing. My findings were recognised by the Manager – Artificial Intelligence.',go:'id'},
- {k:['education','college','degree','study','studied','woxsen','cgpa','gpa','gre','school','grades','bba','certif'],a:'BBA in Data Science & AI from Woxsen (CGPA 3.44, Dean’s List), GRE 318, and now a PGP in Technology & Business Management at Masters’ Union.',go:'report'},
+ {k:['education','college','degree','study','studied','woxsen','cgpa','gpa','gre','school','grades','bba'],a:'BBA in Data Science & AI from Woxsen (CGPA 3.44, Dean’s List), GRE 318, and now a PGP in Technology & Business Management at Masters’ Union.',go:'report'},
  {k:['masters union','masters’ union','mu','mba','pgp','why now','why did you leave','career change','left','gurgaon'],a:'Most of my choices so far were made for me. I did well anyway, but I left a job that was going well to find out what I actually enjoy. Masters’ Union is where I’m choosing on purpose.',go:'pass'},
  {k:['skill','strength','good at','best at','superpower'],a:'Program management, launch planning, stakeholder management, risk and scope management. Each one is backed by a story in the Skills keepsake.',go:'pins'},
+ {k:['certif','course','coursera'],a:'Google Project Management (2023), Foundations of Business Strategy (2024) and Excel for Data Analytics (2024), all on Coursera.',go:'pins'},
  {k:['tool','jira','sql','excel','smartsheet','technical','software','shopify'],a:'JIRA, Smartsheet, Excel, SQL (basic), A/B testing, Shopify, Shiprocket and GenAI tools.',go:'pins'},
  {k:['basik','dropship','d2c','store','project','startup','brand'],a:'BASIK Store: a D2C brand of bottles, mugs and lunch boxes. We built the Shopify store with Claude, and I owned packaging, shipping and stall sales. ₹1.2L team revenue in 2 months.',go:'label'},
  {k:['leader','rotaract','vp','vice president','debate','club','volunteer'],a:'As Rotaract Vice President I led a 25-member committee and designed a Wheel of Fortune fundraiser that funded a cricket kit for a local school. I was named Best VP, #1 of 250+.',go:'rosette'},
@@ -804,6 +839,7 @@ $('#toastgo').onclick=()=>{$('#toast').hidden=true;openChap('envelope');};
  {k:['language','spanish','speak'],a:'I can frame basic sentences in Spanish, enough for small talk with my Venezuelan client before our calls.',go:'id'},
  {k:['looking for','open to','hire','hiring','role you want','opportunit','next','internship role'],a:'Program, project and client-facing roles. Open the envelope to reach me.',go:'envelope'},
  {k:['contact','email','reach','linkedin','resume','cv','phone','connect'],a:'Email sparamatmuni@gmail.com or sahithi.paramatmuni2027@mastersunion.org, or find me on LinkedIn. My resume is in the envelope.',go:'envelope'},
+ {k:['relocat','move','moving','willing to','open to travel','other city','another city'],a:'Absolutely. I moved from Hyderabad to Gurgaon for Masters’ Union, and I’m happy to relocate again for the right role. New cities are part of the fun.',go:'pass'},
  {k:['where are you','where do you','you from','you based','you live','hometown','grew up','hyderabad'],a:'I grew up in Hyderabad and I’m now in Gurgaon for Masters’ Union.',go:'pass'},
  {k:['essay','write','writing','blog'],a:'I wrote a short piece on why incidents that seem random usually aren’t. It’s in the notebook.',go:'notebook'}
 ];
